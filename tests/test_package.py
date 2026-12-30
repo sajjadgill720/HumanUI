@@ -1,11 +1,16 @@
 """Checks that the skill and plugin files are valid, linked and lightweight."""
 import json
 import re
+import sys
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "skills" / "humanui"
+sys.path.insert(0, str(ROOT / "tools"))
+
+import package  # noqa: E402
 
 
 def read(path):
@@ -42,6 +47,11 @@ class Package(unittest.TestCase):
         market = json.loads(read(ROOT / ".claude-plugin" / "marketplace.json"))
         self.assertEqual(market["plugins"][0]["name"], plugin["name"])
         self.assertIn(f"## {plugin['version']}", read(ROOT / "CHANGELOG.md"))
+
+    def test_download_matches_the_skill(self):
+        with zipfile.ZipFile(package.PACKAGE) as built:
+            files = {name: built.read(name) for name in built.namelist()}
+        self.assertTrue(files == package.contents(), "humanui.skill is out of date: run python tools/package.py")
 
     def test_skill_prescribes_no_palette(self):
         """A recommended colour becomes the next default, so skill text holds no hex values."""

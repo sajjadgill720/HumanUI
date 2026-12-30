@@ -34,7 +34,7 @@ A vague prompt gets a more specific design, not a safer one. Claude states what 
 - `~/.claude/skills/` to use it everywhere, or
 - `.claude/skills/` inside one project to share it with your team.
 
-**In the Claude apps.** Zip the `skills/humanui` folder and upload it where you manage skills.
+**In the Claude website and apps.** Download [humanui.skill](https://github.com/sajjadgill720/HumanUI/raw/main/humanui.skill) and upload it where you manage skills.
 
 ## Use
 
@@ -77,8 +77,10 @@ skills/humanui/
   scripts/ui_check.py         the checker
   evals/                      four test prompts with pass criteria
 examples/                     three finished pages and their reasoning
+humanui.skill                 the skill in one file, for the Claude website and apps
 docs/research.md              sources, observations and limits
 tests/                        tests for the checker and the package
+tools/package.py              rebuilds humanui.skill
 .claude-plugin/               plugin and marketplace files
 ```
 

@@ -22,11 +22,12 @@ A checker rule is `FIX` only when it's wrong in every design. Matters of taste a
 ## Before a pull request
 
 ```
+python tools/package.py
 python -m unittest discover tests
 python skills/humanui/scripts/ui_check.py examples
 ```
 
-Both need only Python 3.9 or later. If you changed the skill's instructions, also run at least two very different prompts with and without your change, and attach screenshots. The question is whether the results differ *from each other*, as well as whether each one looks good.
+These need only Python 3.9 or later. The first rebuilds `humanui.skill`, and a test fails if that file is out of date. If you changed the skill's instructions, also run at least two very different prompts with and without your change, and attach screenshots. The question is whether the results differ *from each other*, as well as whether each one looks good.
 
 Update `CHANGELOG.md`. For a release, change the version in `.claude-plugin/plugin.json` to match.
 
