@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: native-screen
+expected_outcome: |
+  A native screen that keeps platform conventions and accessibility, with the idea in one signature.
