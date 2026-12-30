@@ -1,6 +1,6 @@
 ---
 name: humanui
-description: Designs and builds interfaces whose look and behaviour come from the specific idea behind the product, so no two projects end up looking alike. Use for any UI, UX or frontend work, including landing pages, web and mobile app screens, dashboards, components, onboarding, forms, checkout, design systems, redesigns, and styling in HTML, CSS, React, Vue, Svelte, Tailwind, SwiftUI or Flutter. Use it whenever the user asks to build, design, style, polish, critique or fix something people will look at or click, even if they never say "design", and when they complain that something looks generic, templated, cluttered, confusing or AI-generated. Not for backend-only work, or for writing copy, charts or slides with no interface around them.
+description: Designs and builds interfaces whose look and behaviour come from the specific idea behind the product instead of a default template. Use for any UI, UX or frontend work, including landing pages, web and mobile app screens, dashboards, components, onboarding, forms, checkout, design systems, redesigns, and styling in HTML, CSS, React, Vue, Svelte, Tailwind, SwiftUI or Flutter. Use it whenever the user asks to build, design, style, polish, critique or fix something people will look at or click, even if they never say "design", and when they complain that something looks generic, templated, cluttered, confusing or AI-generated. Not for backend-only work, or for writing copy, charts or slides with no interface around them.
 license: MIT
 ---
 
@@ -16,9 +16,10 @@ So put a step in between. Work out what is particular about this idea, then make
 | --- | --- |
 | A fix or small change in an existing interface | Read the tokens and neighbouring components, match them, and apply the quality floor (step 5). Skip the rest. |
 | A new screen in an existing product | Inherit its identity. Do step 1 for this screen's job, then steps 5 and 6. |
+| "Like X", "align with X", or any site the user names | Read [references/using-a-reference.md](references/using-a-reference.md) first. It says whether they want its knack or its look. |
 | A new product, page or redesign | Do every step. |
 
-The user's own words outrank everything here. If they ask for a purple gradient, build a good one. If a brand or design system exists, express the idea through it.
+The user's own words outrank everything here. If they ask for a purple gradient, build a good one. If a brand or design system exists, express the idea through it. If they name a site they like, learn from it openly; the tests in step 3 don't overrule their choice.
 
 ## 1. Read the idea
 
@@ -48,20 +49,41 @@ Turn those answers into decisions, each with a "because":
 | World | Vocabulary, colour, type character, shape, imagery |
 | Expected | Which patterns stay completely conventional |
 
-Then choose **one signature**: the single thing that makes the knack visible. The best ones do a job, such as a control, a way of arranging content, or a way of showing data. Decoration is the weakest kind. Put it where people first meet the product and keep everything around it quiet.
+Then choose **one signature**: the single thing that makes the knack visible. The best ones do a job, such as a control, a way of arranging content, or a way of showing data. Decoration is the weakest kind. Put it where people first meet the product, at full scale, and keep the controls around it quiet. Quiet controls don't mean an empty page.
 
 If a sentence like "warm, because it should feel friendly" would fit any product, it isn't a reason yet.
 
-## 3. Reject the first answer
+### Give it pull
 
-Write your first direction in one line. It is probably the category average. Test it:
+Specific isn't enough if nobody would stop to look. For a page that has to win attention (landing page, shop, portfolio, launch), read [references/impact.md](references/impact.md) and choose a **route**: tool, subject, quantity, data, words, change or quiet. The route decides what fills the first view. Then:
+
+- Open the project's images, data and working features and look at them. Use the most striking real thing it has.
+- Say where the colour comes from. A flat page of one polite colour is the commonest way this skill's output fails, whether that colour is pink, gold, cream or sage.
+- The opposite habit is a failure too. A giant cropped object on a saturated slab is one technique, not the answer to every brief.
+
+Tools and screens used every day skip this. There, calm and speed are the attraction.
+
+## 3. Draw three, keep one
+
+The first direction is probably the category average, so don't start building it. Write three, one line each. They must differ in **structure**: what fills the first view, how the content is arranged, and what the person does first. The same page in three colours counts as one.
+
+```
+A: <what fills the view> / <arrangement> / <first action>
+B: ...
+C: ...
+```
+
+Then try to break each one:
 
 - **Swap test.** Put a different product's name on it. If it still works, the design isn't about this idea.
-- **Category test.** Is this what everyone in the category does (teal for health, dark for developers, cream and serif for anything "considered")? Keep it only if you can say why it serves these people.
+- **Category test.** Is this what everyone in the category does (teal for health, dark for developers, pink or gold for gifts, cream and serif for anything "considered")? Keep it only if you can say why it serves these people.
 - **Costume test.** Swap the theme: space for ocean, workshop for garden. If only the pictures change, the theme is a costume. Its objects should be the controls, the content or the feedback.
-- **Reuse test.** Have you used this palette, type pairing or page structure for other briefs, or earlier in this conversation? Change it.
+- **Mute test.** Hide the words. If what's left is a tint and some boxes, there is no design yet.
+- **Sibling test.** You can't remember other conversations, so check what you can see: other pages in this folder, a `DESIGN.md`, earlier work in this chat. If this shares their skeleton without sharing their brand, change it. With nothing to compare, treat whatever came most easily (the palette, the typeface, headline on the left with a panel on the right, the section order) as the habit, and give it a reason or change it.
 
-Revise whatever failed. Aim the difference at expression: subject, composition, type, colour, voice. Keep navigation, forms and controls familiar, because novelty there costs people time.
+Keep the direction that best serves the person's moment, not the oddest one. If all three fail the same test, go back to step 1: the reading of the idea is too vague.
+
+These tests are for directions you chose. Don't use them to talk the user out of a reference they chose. Aim the difference at expression: subject, composition, type, colour, voice. Keep navigation, forms and controls familiar, because novelty there costs people time.
 
 ## 4. Commit to a direction
 
@@ -71,17 +93,22 @@ Before coding, show the user this note, filled in:
 Idea:       <thing + knack, one sentence>
 For:        <person and moment>
 Signature:  <the one memorable thing, and the job it does>
+First view: <route, and what fills the screen>
 Layout:     <structure, because...>
-Type:       <faces and roles, because...>
+Type:       <voice; three faces of different kinds; the one kept, how it loads, because...>
 Colour:     <named values and roles, because...>
 Shape/motion: <because...>
 Conventional: <what is deliberately ordinary>
-Rejected:   <the first idea, and which test it failed>
+Rejected:   <the other two, and what each got wrong>
 ```
+
+**Type is where sameness hides.** In tests of this skill, pages with quite different ideas all came out in the same sign-like sans, and once that was discouraged, all in the same default serif. Each had a reason written beside it. So decide how the words should *sound* before what they should look like: a neighbour, a label, a tradesman and a ledger don't share a voice. The three faces must be of different kinds (say a serif, a rounded or humanist sans, a slab), and "it looks like signage" is a reason only when the product is a sign. The face has to reach everyone: load it from a font service or embed it. "One HTML file" doesn't rule that out: a font link is fine unless they need it to work offline or keep visitors' data from third parties. If you really can't, use a plain system stack and make the character with size, weight, case and spacing. Never name a face that only your own machine has.
 
 Keep it short and carry on building unless they asked to approve it first. If the project will have several screens and has no design notes, save it as `DESIGN.md` and tell them, so later screens stay consistent with this one.
 
 ## 5. Build
+
+For SwiftUI or Flutter, read [references/native.md](references/native.md) first.
 
 Work in this order, because each stage exposes problems the next would hide: real content, then hierarchy in plain greyscale, then type, colour, states, and motion last.
 
@@ -92,6 +119,7 @@ Work in this order, because each stage exposes problems the next would hide: rea
 - Empty, loading, error, long-content and success states, wherever they can occur.
 - Body text contrast of 4.5:1 or more, 3:1 for large text and control edges. Never colour alone for meaning.
 - Everything works by keyboard with visible focus. Touch targets around 44px. Labels stay visible when a field is filled.
+- Fonts that every visitor gets: loaded, embedded, or a standard system stack.
 - Works from 360px wide up with no sideways scrolling. `prefers-reduced-motion` is respected.
 - Nothing that tricks people: no fake urgency, hidden costs, guilt-trip declines, or exits harder than entrances.
 
@@ -99,20 +127,21 @@ Read as needed:
 
 - [references/craft.md](references/craft.md) for type, colour, spacing, layout, motion and imagery
 - [references/usability.md](references/usability.md) for navigation, forms, states, commerce, dashboards, mobile and interface wording
-- [references/product-lessons.md](references/product-lessons.md) for how well-known products solved specific problems. Borrow the reasoning, never the look.
+- [references/product-lessons.md](references/product-lessons.md) for how real products solved specific problems. Borrow the reasoning and leave the look, unless the user asks for the look.
 
-## 6. Look at it, then check it
+## 6. Look, fix, look again
 
-1. Render it and look, at about 375px, 1024px and 1280px wide. Check that nothing overlaps or is cut off (large display type and non-Latin scripts often are), and that the order still makes sense once columns stack. Use the main interaction once, then look at what it left behind: messages covering headings, and text in changed states that can't be read. If you can't render here, say so.
-2. Cover the logo. Could a stranger guess what this is and who it is for? If not, the signature is too quiet or the content too vague.
-3. Remove one decoration. If nothing is lost, leave it out.
-4. Compare it with [references/slop.md](references/slop.md), which covers the usual generic tells, the "tasteful" second generation of them, and what to ask instead.
-5. If Python 3 is available, run the checker that ships in this skill's folder:
+1. **Render it.** `<skill-folder>/scripts/render_check.py page.html` needs Python 3 and Chrome, Edge or Chromium. It saves screenshots at 360, 768 and 1280px and measures what the browser really drew: contrast, sideways scrolling, unlabelled controls, small targets, text cut off. For a page on a dev server, open it in a browser you control and run `scripts/page_check.js` in the page. If you can't render, say so.
+2. **Look at every screenshot yourself.** The script can't tell whether type collides, whether the order makes sense once columns stack, or whether the page is dull. Large display type and non-Latin scripts are often cut off.
+3. **Use the main interaction once**, then look at what it left behind: messages covering headings, and changed states that can't be read.
+4. **Cover the logo.** Could a stranger guess what this is and who it's for? If not, the signature is too quiet or the content too vague. For a page that needs pull, run the tests in [references/impact.md](references/impact.md).
+5. **Compare it with [references/slop.md](references/slop.md)**: the usual tells, the "tasteful" second generation, and what to ask instead. Remove one decoration and see whether anything is lost.
+6. **Check the source**: `<skill-folder>/scripts/ui_check.py <files or folders>`. It covers states and files the render didn't show.
 
-   ```
-   python <skill-folder>/scripts/ui_check.py <files or folders>
-   ```
+In both scripts `FIX` lines are defects and `ASK` lines are questions: keep one if the direction note justifies it.
 
-   `FIX` lines are defects. `ASK` lines are common tells: keep one if the direction note justifies it, otherwise change it. A clean run doesn't mean the design is good, only that these particular mistakes are absent.
+**Then fix what you found and render again.** Finish only when the last render came after the last change. A clean run doesn't mean the design is good, only that these particular mistakes are absent.
+
+If the user says it looks generic, flat or ugly, don't answer with a new colour. Change what fills the screen and how it's arranged first.
 
 Finish by telling the user, briefly, what the idea led you to do, what you assumed, and anything you didn't verify.

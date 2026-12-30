@@ -18,6 +18,9 @@ Type carries most of a product's character, so choose it from the idea, not from
 
 - Start from how the words should sound (a coach, a ledger, a label, a letter), then look for a face that speaks that way. Consider width, weight and x-height, as well as serif or sans.
 - One family used with conviction beats two that nearly match. If you use two, make the contrast obvious and give each a job.
+- Name three candidates of different kinds before choosing, such as a slab, a humanist sans and a wide grotesque. The face that comes to mind first is the one every other page got.
+- Decide how the face reaches the visitor: loaded from a font service, embedded in the file, or already on every device. A face that only Windows or only Apple devices have is no choice at all, because everyone else sees the fallback. Look at the fallback once.
+- If you can't load a font, make the difference with size, weight, case, spacing, setting and lettering drawn as SVG. Don't reach for the one unusual face installed on this machine.
 - System fonts are a respectable choice for tools, for slow connections and for native feel. Choose them on purpose.
 - Check that the face covers the languages needed. Urdu, Arabic, Hindi or Vietnamese text needs a real companion face, extra line height, and right-to-left layout where relevant.
 - Use a few clearly separate sizes. Dense tools need small steps (about 1.125 to 1.2). Expressive pages can take large ones (1.333 and up).
@@ -32,6 +35,7 @@ Type carries most of a product's character, so choose it from the idea, not from
 - Give each colour a job before giving it a value: surface, text, quiet text, line, action, plus status colours if needed.
 - Source the hue from the subject's world, the brand or the content. When photos or covers are colourful, let the interface go quiet.
 - Neutrals carry most of the screen, so choose them too. A slight tint toward the main hue ties a palette together. Pure grey is also a choice.
+- A large area of colour needs something happening in it: light falling across it, a second depth of the same hue, texture, or an object standing on it.
 - Decide the proportion. One colour flooding the screen is a different idea from the same colour on one button.
 - Keep the action colour for actions. If it also decorates headings and icons, people stop reading it as "press this".
 - Build ramps in a perceptual space such as OKLCH, so equal steps look equal. Check pairs with `ui_check.py contrast "#text" "#background"`.
@@ -69,7 +73,8 @@ Type carries most of a product's character, so choose it from the idea, not from
 ## Images and icons
 
 - Show the real thing: the product, the place, the result, the actual interface with believable content. This beats any abstract illustration.
-- If there are no images, design without them. Type, data, a working control or a diagram can lead. Don't leave grey boxes or decorate with gradient blobs.
+- If there are no images, make something worth looking at: a running demo, a drawing in code, data, or type at architectural size ([impact.md](impact.md)). An empty coloured field isn't an answer, and neither are grey boxes or gradient blobs.
+- Before designing, open every image the project already has. The best one should usually be far larger than it is.
 - One icon family, one stroke weight, sized to match the text beside it. Pair icons with words unless the meaning is universal.
 - Emoji are content, not an icon set. They change by platform and are read aloud by screen readers.
 - Use inline SVG for simple custom marks. Describe meaningful images with `alt`; use `alt=""` for decoration.

@@ -1,7 +1,7 @@
 {
   "name": "humanui",
-  "version": "0.1.0",
-  "description": "Interfaces whose look and behaviour come from the idea behind the product, so no two projects end up looking alike.",
+  "version": "0.2.0",
+  "description": "Interfaces whose look and behaviour come from the idea behind the product instead of a default template.",
   "homepage": "https://github.com/sajjadgill720/HumanUI",
   "repository": "https://github.com/sajjadgill720/HumanUI",
   "author": { "name": "HumanUI contributors" },

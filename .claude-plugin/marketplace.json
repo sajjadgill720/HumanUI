@@ -6,7 +6,7 @@
     {
       "name": "humanui",
       "source": "./",
-      "description": "Interfaces whose look and behaviour come from the idea behind the product, so no two projects end up looking alike."
+      "description": "Interfaces whose look and behaviour come from the idea behind the product instead of a default template."
     }
   ]
 }

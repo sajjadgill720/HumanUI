@@ -1,6 +1,6 @@
 # Slop
 
-Slop is any choice made because it was nearest, not because of the idea. Nothing here is banned. Each item is a sign that a decision may have been skipped, so answer the question. If you have a real answer, keep it.
+Slop is any choice made because it was nearest, not because of the idea. Nothing here is banned, and "the user's reference does this" is a real answer. Each item is a sign that a decision may have been skipped, so answer the question. If you have a real answer, keep it.
 
 ## First generation: the template
 
@@ -32,6 +32,31 @@ This is what appears when a model tries to avoid the first list. It's just as au
 | Tilted stickers, hand-drawn squiggles, "raw" borders | Whose hand? |
 | Bento grid | Do the sizes reflect importance? |
 
+## Third generation: the polite empty page
+
+This is what appears when a model avoids both lists above by removing things. Every choice has a reason written next to it, and there's nothing to look at.
+
+| Tell | Ask |
+| --- | --- |
+| One flat or muted colour fills the first screen | Where is the subject? |
+| A big heading and a form are the whole view | What would someone point at? |
+| The project's best artwork sits in a small frame further down | Why isn't this the page? |
+| A faint pattern added because the background felt plain | Would a real picture remove the need? |
+| Every section: same tint, same heading, same gap | Which one would you remember tomorrow? |
+| The palette was changed after a complaint, the layout wasn't | Did they object to the hue, or to the emptiness? |
+
+## Fourth generation: the loud template
+
+This is what appears when a model is told to be bold. It has a subject, and it's the same page every time.
+
+| Tell | Ask |
+| --- | --- |
+| A huge object cropped by the edge, whatever the product | Is size the message? |
+| Enormous heavy type overlapping it | Is the type saying something the object isn't? |
+| Every section a new saturated slab | What job changed between these two sections? |
+| A condensed or DIN-style face because it feels "designed" | Is it a sign, a plate, a timetable? |
+| A scroll-driven 3D object with no part in the task | What does turning it tell anyone? |
+
 ## Slop in words
 
 - Elevate, unlock, unleash, supercharge, seamless, effortless, empower, next-level, reimagined
@@ -55,7 +80,7 @@ When something feels generic, don't restyle it. Go back to the note and check, i
 
 1. **Content.** Is it specific? Replace the vague sentence or sample data first. This fixes more than colour does.
 2. **Structure.** Does the layout fit what people do here, or is it the usual stack?
-3. **Signature.** Is the knack visible on the first screen?
+3. **Signature.** Is the knack visible on the first screen, and is it the first thing seen? See [impact.md](impact.md).
 4. **Expression.** Only then type, colour, shape and motion.
 
 Replacing one tell with another is not a fix. If you change purple to terracotta, the reason has to change as well.

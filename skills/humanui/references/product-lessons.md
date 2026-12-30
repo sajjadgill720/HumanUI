@@ -1,8 +1,8 @@
 # Lessons from products
 
-What well-known products do and why it works for them. Use it when you face the same problem. **Take the reasoning and leave the look**: copy Duolingo's green onto a tax app and you've learned nothing from Duolingo.
+What real products do and why it works for them. Use it when you face the same problem. **Take the reasoning and leave the look**: copy Duolingo's green onto a tax app and you've learned nothing from Duolingo. If the user names one as their reference, use [using-a-reference.md](using-a-reference.md).
 
-Observed in December 2026. Sources and limits are in `docs/research.md` in the repository. Products change, so treat details as dated.
+Observed in December 2026. Most are well known. Two aren't: Knovera is a project by this skill's author, so read that entry as a worked example and not as independent evidence, and FitCheck AI is a small app. Sources and limits are in the skill repository's `docs/research.md`, which isn't part of the install. Products change, so treat details as dated.
 
 ## What they have in common
 
