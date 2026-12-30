@@ -4,7 +4,7 @@ Thanks for helping. The best contributions start with a real result: a prompt, w
 
 ## The one unusual rule
 
-**Don't add recommended fonts, palettes, themes or layouts to the skill.** Models copy examples. A list of ten lovely typefaces turns into the same ten typefaces in every project, which is the problem this skill exists to fix. Teach a way to choose, not a choice. A test rejects hex colours in the skill's text.
+**Don't recommend a favourite font, palette, theme or layout.** Models copy examples. A list of ten lovely typefaces turns into the same three in every project, which is the problem this skill exists to fix. That's why typefaces come from a large pool and are dealt by the project's name: a face joins the pool in `tools/build_fonts.py`, and is never praised in the text. Teach a way to choose, not a choice. A test rejects hex colours in the skill's text.
 
 ## What goes where
 
@@ -15,6 +15,7 @@ Thanks for helping. The best contributions start with a real result: a prompt, w
 | Name a new tell | `references/slop.md`, with the question to ask, not a ban |
 | Add a product lesson | `references/product-lessons.md`, with the source and date in `docs/research.md` |
 | Detect something automatically | `scripts/ui_check.py`, plus one failing and one passing case in `tests/test_ui_check.py` |
+| Add or move a typeface | `tools/build_fonts.py`, then run it (needs the internet) |
 | Add a reference file | Link it from `SKILL.md` and say when to read it |
 
 | Measure something in the drawn page | `scripts/page_check.js`, plus a case in `tests/test_render_check.py` |

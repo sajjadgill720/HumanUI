@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.3.0
+
+- 155 typefaces that show a human hand, sorted into ten voices, and `type_pick.py`, which deals three to each project by its name.
+- `references/type.md`: choosing by voice, and using handmade faces without turning them into a costume. Includes notes for Urdu.
+
 ## 0.2.0
 
 - Three different structures are drawn and tested before one is built.

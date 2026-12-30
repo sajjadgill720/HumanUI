@@ -50,6 +50,16 @@ You'll get better results if you mention who it's for, when they use it, and wha
 
 If you also use another design skill, such as Anthropic's `frontend-design`, both may load. They mostly agree, but keep one if you want predictable results.
 
+## Typefaces with a human hand
+
+Pens, brushes, ink and wood type, in ten voices from *scribe* to *playground*. The project's name decides which are dealt, so your next project doesn't look like your last one:
+
+```
+python skills/humanui/scripts/type_pick.py "Rooftop Honey" --voice host --voice maker --specimen type.html
+```
+
+All are free on Google Fonts. Pages that use them load from Google unless you ask for the fonts to be embedded.
+
 ## The checkers
 
 Both are optional and useful without Claude. They need Python 3.9 or later and no packages.
@@ -86,9 +96,11 @@ skills/humanui/
     impact.md                 seven ways to make a page people stop for
     using-a-reference.md      learning from a site the user names
     native.md                 SwiftUI and Flutter
+    type.md                   faces with a human hand, chosen by voice
     slop.md                   generic tells and what to ask instead
     product-lessons.md        what known products solve, and how
   scripts/render_check.py     screenshots and measurements in a real browser
+  scripts/type_pick.py        deals typefaces from a pool of 155
   scripts/page_check.js       the measurements, for any browser
   scripts/ui_check.py         the source checker
   evals/                      test prompts with pass criteria
@@ -103,7 +115,7 @@ tools/                        package, install, and compare with and without the
 ## Limits
 
 - The examples were built and reviewed by the same model that wrote the skill. That shows the process works, but it isn't independent proof. The evaluation cases exist so you can test it: with a recent Claude Code, run `claude plugin eval . --allow-tools Write,Edit,Bash` inside `skills/humanui`. These are billed model runs.
-- In a [small test](docs/research.md#does-it-make-a-difference) of three briefs, pages built with the skill were more specific and more usable, and took about twice as long. Their typefaces were **not** more varied. Say what tone you want if type matters to you.
+- In a [small test](docs/research.md#does-it-make-a-difference) of three briefs, pages built with the skill were more specific and more usable, and took about twice as long. Typefaces repeated until version 0.3.0 began dealing them from a pool; in a rerun all three differed.
 - Taste still matters. Treat the result as a strong first draft from a thoughtful designer.
 - It doesn't replace testing with real users or a full accessibility audit.
 

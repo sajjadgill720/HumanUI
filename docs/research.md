@@ -87,6 +87,14 @@ A small test on 31 December 2026, with `tools/compare.py` and Claude Sonnet 5.6:
 
 **What it changed.** In the first round all three pages used one Windows-only sign-like face. A rule in `craft.md` changed nothing. Moved into `SKILL.md`, with the checker reporting a defect, it removed that face, and all three moved to Georgia. Those rounds asked for a self-contained file, which leaves few fonts, so the last round allowed web fonts.
 
+**Then type was dealt instead of chosen.** Telling the model to vary its typefaces had failed twice, so 0.3.0 deals them by the project's name. The same three briefs, built again with the skill:
+
+![Three landing pages, each with a different headline face](comparison-type.png)
+
+Headline faces: Holtwood One SC, Trocchi, Cutive. Three of three differ, no family is shared for reading text either, and no `FIX` defects were measured. Average $0.55 and 2.7 minutes a page. All three did use a slab of some kind, so the voices chosen may still lean one way.
+
+**The pool.** 155 families that show how they were made, picked by looking at specimens of most of them. Weights and scripts come from Google Fonts' catalogue, and every link was loaded once on 31 December 2026. The voices are a judgement.
+
 **Limits.** Three briefs, one run each, one model. The first and last rounds were judged from unlabelled pictures by the model that edited the skill, which is not independent and could recognise its own habits. Treat it as a pilot. More briefs and human judges are needed.
 
 ## How findings became the skill
