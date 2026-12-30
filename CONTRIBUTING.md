@@ -17,6 +17,8 @@ Thanks for helping. The best contributions start with a real result: a prompt, w
 | Detect something automatically | `scripts/ui_check.py`, plus one failing and one passing case in `tests/test_ui_check.py` |
 | Add a reference file | Link it from `SKILL.md` and say when to read it |
 
+| Measure something in the drawn page | `scripts/page_check.js`, plus a case in `tests/test_render_check.py` |
+
 A checker rule is `FIX` only when it's wrong in every design. Matters of taste are `ASK`.
 
 ## Before a pull request
@@ -25,9 +27,10 @@ A checker rule is `FIX` only when it's wrong in every design. Matters of taste a
 python tools/package.py
 python -m unittest discover tests
 python skills/humanui/scripts/ui_check.py examples
+python tools/install.py
 ```
 
-These need only Python 3.9 or later. The first rebuilds `humanui.skill`, and a test fails if that file is out of date. If you changed the skill's instructions, also run at least two very different prompts with and without your change, and attach screenshots. The question is whether the results differ *from each other*, as well as whether each one looks good.
+These need only Python 3.9 or later. The first rebuilds `humanui.skill`, and a test fails if that file is out of date. The last copies the skill into your own `~/.claude/skills`, so what you use is what you tested. Edit here, never there. If you changed the skill's instructions, also run at least two very different prompts with and without your change, and attach screenshots. `python tools/compare.py results/` does this for three briefs and makes a blind sheet (billed model runs). The question is whether the results differ *from each other*, as well as whether each one looks good.
 
 Update `CHANGELOG.md`. For a release, change the version in `.claude-plugin/plugin.json` to match.
 

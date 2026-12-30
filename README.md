@@ -1,6 +1,6 @@
 # HumanUI
 
-A skill for Claude that designs interfaces from the idea behind the product, so two projects never end up looking like the same template.
+A skill for Claude that designs interfaces from the idea behind the product, instead of from a template.
 
 ![Three examples: a blue and yellow page with one large Urdu word on each side, a phone scorer with a strip of red tape, and a call list drawn as solar curves](docs/examples.png)
 
@@ -14,9 +14,9 @@ This skill has no house style. It makes Claude:
 
 1. **Read the idea**: what it is, its twist, who uses it and when, and what a mistake costs.
 2. **Turn those facts into decisions**, each with a reason that wouldn't fit another product.
-3. **Reject its first answer** if a competitor could use it unchanged.
+3. **Draw three different structures and keep one**, throwing out any a competitor could use unchanged.
 4. **Build to a quality floor**: accessible, responsive, every state covered, no invented reviews or fake urgency.
-5. **Look at the result**, then check it.
+5. **Look at the result in a real browser**, fix what's wrong, and look again.
 
 A vague prompt gets a more specific design, not a safer one. Claude states what it assumed so you can correct it. A small fix stays small: the skill tells Claude to match what's already there.
 
@@ -50,9 +50,20 @@ You'll get better results if you mention who it's for, when they use it, and wha
 
 If you also use another design skill, such as Anthropic's `frontend-design`, both may load. They mostly agree, but keep one if you want predictable results.
 
-## The checker
+## The checkers
 
-A small script finds defects and common generic tells. It needs Python 3.9 or later and nothing else. It's optional.
+Both are optional and useful without Claude. They need Python 3.9 or later and no packages.
+
+**See and measure the page.** Uses the Chrome, Edge or Chromium you already have:
+
+```
+python skills/humanui/scripts/render_check.py page.html
+python skills/humanui/scripts/render_check.py http://localhost:3000/pricing
+```
+
+It saves screenshots at 360, 768 and 1280px and measures what was drawn: contrast, sideways scrolling, cut-off or covered text, fields and buttons with no name, small targets, broken images. You can also paste `scripts/page_check.js` into any browser console.
+
+**Read the source.** Finds defects and common generic tells:
 
 ```
 python skills/humanui/scripts/ui_check.py src/
@@ -61,7 +72,7 @@ python skills/humanui/scripts/ui_check.py contrast "#5b6470" "#ffffff"
 
 `FIX` means wrong in any design, such as an image without alt text. `ASK` means a common default worth questioning. Keep it if you have a reason, and silence it with a comment: `ui-check-ignore: three-equal`.
 
-It reads text and can't see. It misses overlapping elements, weak hierarchy and dull ideas, so look at the page as well.
+Neither can judge hierarchy or a dull idea, and text on pictures has to be checked by eye. Neither reads Swift or Dart.
 
 ## What's inside
 
@@ -72,21 +83,27 @@ skills/humanui/
     reading-the-idea.md       from brief to decisions, with worked examples
     craft.md                  type, colour, layout, motion, imagery
     usability.md              navigation, forms, states, commerce, tools, wording
+    impact.md                 seven ways to make a page people stop for
+    using-a-reference.md      learning from a site the user names
+    native.md                 SwiftUI and Flutter
     slop.md                   generic tells and what to ask instead
     product-lessons.md        what known products solve, and how
-  scripts/ui_check.py         the checker
-  evals/                      four test prompts with pass criteria
+  scripts/render_check.py     screenshots and measurements in a real browser
+  scripts/page_check.js       the measurements, for any browser
+  scripts/ui_check.py         the source checker
+  evals/                      test prompts with pass criteria
 examples/                     three finished pages and their reasoning
 humanui.skill                 the skill in one file, for the Claude website and apps
 docs/research.md              sources, observations and limits
 tests/                        tests for the checker and the package
-tools/package.py              rebuilds humanui.skill
+tools/                        package, install, and compare with and without the skill
 .claude-plugin/               plugin and marketplace files
 ```
 
 ## Limits
 
 - The examples were built and reviewed by the same model that wrote the skill. That shows the process works, but it isn't independent proof. The evaluation cases exist so you can test it: with a recent Claude Code, run `claude plugin eval . --allow-tools Write,Edit,Bash` inside `skills/humanui`. These are billed model runs.
+- In a [small test](docs/research.md#does-it-make-a-difference) of three briefs, pages built with the skill were more specific and more usable, and took about twice as long. Their typefaces were **not** more varied. Say what tone you want if type matters to you.
 - Taste still matters. Treat the result as a strong first draft from a thoughtful designer.
 - It doesn't replace testing with real users or a full accessibility audit.
 
