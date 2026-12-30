@@ -18,9 +18,8 @@ Type carries most of a product's character, so choose it from the idea, not from
 
 - Start from how the words should sound (a coach, a ledger, a label, a letter), then look for a face that speaks that way. Consider width, weight and x-height, as well as serif or sans.
 - One family used with conviction beats two that nearly match. If you use two, make the contrast obvious and give each a job.
-- Name three candidates of different kinds before choosing, such as a slab, a humanist sans and a wide grotesque. The face that comes to mind first is the one every other page got.
-- Decide how the face reaches the visitor: loaded from a font service, embedded in the file, or already on every device. A face that only Windows or only Apple devices have is no choice at all, because everyone else sees the fallback. Look at the fallback once.
-- If you can't load a font, make the difference with size, weight, case, spacing, setting and lettering drawn as SVG. Don't reach for the one unusual face installed on this machine.
+- For a new product, deal the candidates as [type.md](type.md) describes. The face that comes to mind first is the one every other page got.
+- A face that only Windows or only Apple devices have is no choice at all, because everyone else sees the fallback.
 - System fonts are a respectable choice for tools, for slow connections and for native feel. Choose them on purpose.
 - Check that the face covers the languages needed. Urdu, Arabic, Hindi or Vietnamese text needs a real companion face, extra line height, and right-to-left layout where relevant.
 - Use a few clearly separate sizes. Dense tools need small steps (about 1.125 to 1.2). Expressive pages can take large ones (1.333 and up).

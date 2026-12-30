@@ -8,7 +8,7 @@ license: MIT
 
 Given ten different briefs, a model tends to draw one design ten times. It goes straight from the request to styling, and styling with no reason behind it falls back on the average of everything it has seen. Swapping that average for a tasteful one only moves the problem.
 
-So put a step in between. Work out what is particular about this idea, then make each visible decision follow from it. This skill has no house style and no list of recommended fonts or palettes, on purpose: any such list becomes the next default.
+So put a step in between. Work out what is particular about this idea, then make each visible decision follow from it. This skill has no house style and recommends no palette or favourite font, on purpose: any favourite becomes the next default. Typefaces are dealt from a large pool instead.
 
 ## Size the job first
 
@@ -95,14 +95,20 @@ For:        <person and moment>
 Signature:  <the one memorable thing, and the job it does>
 First view: <route, and what fills the screen>
 Layout:     <structure, because...>
-Type:       <voice; three faces of different kinds; the one kept, how it loads, because...>
+Type:       <who is talking; the three dealt; the one kept, because...>
 Colour:     <named values and roles, because...>
 Shape/motion: <because...>
 Conventional: <what is deliberately ordinary>
 Rejected:   <the other two, and what each got wrong>
 ```
 
-**Type is where sameness hides.** In tests of this skill, pages with quite different ideas all came out in the same sign-like sans, and once that was discouraged, all in the same default serif. Each had a reason written beside it. So decide how the words should *sound* before what they should look like: a neighbour, a label, a tradesman and a ledger don't share a voice. The three faces must be of different kinds (say a serif, a rounded or humanist sans, a slab), and "it looks like signage" is a reason only when the product is a sign. The face has to reach everyone: load it from a font service or embed it. "One HTML file" doesn't rule that out: a font link is fine unless they need it to work offline or keep visitors' data from third parties. If you really can't, use a plain system stack and make the character with size, weight, case and spacing. Never name a face that only your own machine has.
+**Type is where sameness hides.** In tests of this skill, pages with quite different ideas kept coming out in the same face, each with a reason written beside it. So don't pick from memory. Say who is talking, choose two or three voices they could have, and let the project's name deal the candidates from about 150 faces that show a human hand:
+
+```
+python <skill-folder>/scripts/type_pick.py "<product name>" --voice host --voice maker --used-in . --specimen type.html --text "<the real headline>"
+```
+
+Look at the specimen and choose from what was dealt. Read [references/type.md](references/type.md) for the voices, how to use a characterful face well, and other scripts. Skip this when the user or the brand already has a face. Fonts must reach everyone: "one HTML file" still allows a font link, unless it has to work offline or keep visitors' data from third parties. Then embed the font, or use a plain system stack and make the character with size, weight and spacing.
 
 Keep it short and carry on building unless they asked to approve it first. If the project will have several screens and has no design notes, save it as `DESIGN.md` and tell them, so later screens stay consistent with this one.
 

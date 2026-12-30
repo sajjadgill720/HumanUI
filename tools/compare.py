@@ -39,7 +39,7 @@ def build(claude, model, out, name, brief, arm):
     # Leaving out user settings keeps the tester's own skills out of both arms.
     command = [claude, "-p", brief + ENDING, "--model", model, "--setting-sources", "project", "--permission-mode", "acceptEdits",
                "--output-format", "json", "--allowedTools", "Read", "Write", "Edit", "Glob", "Grep", "Skill",
-               "Bash(python *render_check.py*)", "Bash(python *ui_check.py*)"]
+               "Bash(python *render_check.py*)", "Bash(python *ui_check.py*)", "Bash(python *type_pick.py*)"]
     if arm == "with":
         command += ["--plugin-dir", str(ROOT)]
     try:
