@@ -45,6 +45,16 @@ class Rules(unittest.TestCase):
         "three-equal": ("a{grid-template-columns:repeat(3, 1fr)}", "a{grid-template-columns:2fr 1fr}"),
         "social-proof": ("Trusted by 10,000+ teams", "Trusted by the people who built it"),
         "stock-phrases": ("Supercharge your workflow", "Send invoices from your phone"),
+        "one-system-font": ("h1{font-family:Bahnschrift,sans-serif}", "@font-face{font-family:Futura;src:url(f.woff2)}h1{font-family:Futura}i{font-family:system-ui}"),
+        "pressure": ("<p>Only 2 left! 7 people are viewing this</p>", "<p>Two left turns after the bridge. 7 people came</p>"),
+        "tiny-text": ("a{font-size:9px}", "a{font-size:14px}"),
+        "fixed-width": ("main{width:1200px}", "main{max-width:1200px}"),
+        "low-contrast": ("body{color:#ccc;background:#fff}", "a:disabled{color:#ccc;background:#fff}b{color:#222;background:#fff}"),
+        "field-label": ('<input placeholder="Email">', '<label>Email <input></label><label for="n">Name</label><input id="n">'),
+        "icon-button": ("<button><svg></svg></button>", '<button aria-label="Close"><svg></svg></button><button><svg></svg> Close</button>'),
+        "cream-serif": ("body{background:#f5efe6;font-family:X,serif}a{color:#c4622d}", "body{background:#f5efe6;font-family:X,sans-serif}a{color:#c4622d}"),
+        "black-neon": ("body{background:#0a0a0a}a{color:#c6ff00}", "body{background:#0a0a0a}a{color:#d8d0c0}"),
+        "viewport": ('<html lang="en">', '<html lang="en"><meta name="viewport" content="width=device-width">'),
         "html-lang": ("<html><body>", '<html lang="ur" dir="rtl"><body>'),
         "one-radius": ("a{border-radius:12px}" * 8, "a{border-radius:12px}b{border-radius:4px}" * 4),
     }
@@ -56,7 +66,8 @@ class Rules(unittest.TestCase):
                 self.assertNotIn(rule, rules(good))
 
     def test_every_rule_has_a_case(self):
-        self.assertEqual({r[0] for r in ui_check.RULES} | {"html-lang", "one-radius"}, set(self.CASES))
+        self.assertEqual({r[0] for r in ui_check.RULES} | {
+            "html-lang", "one-radius", "low-contrast", "field-label", "icon-button", "cream-serif", "black-neon", "viewport"}, set(self.CASES))
 
     def test_jsx_arrow_does_not_end_the_tag(self):
         self.assertNotIn("img-alt", rules('<img onLoad={() => done()} alt="Cat" />'))
@@ -75,6 +86,28 @@ class Rules(unittest.TestCase):
         found = ui_check.check_text("<!-- a\nb -->\n<img src=a>")
         self.assertEqual(found[0]["line"], 3)
 
+    def test_the_word_alt_in_a_value_is_not_alt_text(self):
+        self.assertIn("img-alt", rules('<img src="x.png" class="alt">'))
+        self.assertNotIn("img-alt", rules('<img :src="x" :alt="name">'))
+
+    def test_line_comments_are_skipped_in_code_but_addresses_stay(self):
+        def names(text, file):
+            return {f["rule"] for f in ui_check.check_text(text, file)}
+        self.assertEqual(names("// never use transition: all here", "a.js"), set())
+        self.assertIn("img-alt", names('const a = <img src="https://x.test/a.png" />', "a.jsx"))
+
+    def test_wrapper_that_only_stops_bubbling_is_allowed(self):
+        self.assertNotIn("click-on-div", rules("<div onClick={e => e.stopPropagation()}>"))
+        self.assertIn("click-on-div", rules("<div onClick={e => { e.stopPropagation(); close() }}>"))
+
+    def test_shorthand_transition_and_gradient_from_variables(self):
+        self.assertIn("transition-all", rules("a{transition:.3s ease}"))
+        self.assertNotIn("transition-all", rules("a{transition:opacity .3s}"))
+        self.assertIn("indigo-gradient", rules(":root{--a:#6366f1}h1{background:linear-gradient(90deg,var(--a),#fff)}"))
+
+    def test_component_field_with_an_id_gets_the_benefit_of_the_doubt(self):
+        self.assertEqual(ui_check.check_text('<input id={id} />', "Field.tsx"), [])
+
     def test_ignore_comment_silences_only_that_rule(self):
         text = "/* ui-check-ignore: three-equal */ a{grid-template-columns:repeat(3,1fr);transition:all 1s}"
         self.assertEqual(rules(text), {"transition-all"})
@@ -84,10 +117,11 @@ class Rules(unittest.TestCase):
 class Speed(unittest.TestCase):
     def test_large_repetitive_files_finish_quickly(self):
         for piece in ("<div ", "<img ", "text-transform:uppercase;", "letter-spacing:1px;", "gradient(", ":hover{",
-                      "uppercase ", "<h2>", "<html ", "border-radius:4px;"):
+                      "uppercase ", "<h2>", "<html ", "border-radius:4px;", "<button>", "<label>", "<input ", "a:focus ", "{color:#fff;", "// "):
             with self.subTest(piece=piece):
                 start = time.perf_counter()
-                ui_check.check_text(piece * (200_000 // len(piece)))
+                ui_check.check_text(piece * (200_000 // len(piece)), "a.jsx")
+                ui_check.check_project({"a.css": "a{outline:none}" + piece * (200_000 // len(piece))})
                 self.assertLess(time.perf_counter() - start, 5)
 
 
@@ -97,6 +131,11 @@ class ProjectRules(unittest.TestCase):
         self.assertNotIn("focus-removed", project_rules("a{outline:none}", "a:focus-visible{outline:2px solid}"))
         self.assertIn("reduced-motion", project_rules("@keyframes x{}"))
         self.assertNotIn("reduced-motion", project_rules("@keyframes x{}", "@media (prefers-reduced-motion:reduce){}"))
+
+    def test_a_focus_style_that_draws_nothing_is_not_a_remedy(self):
+        self.assertIn("focus-removed", project_rules(".a:focus{outline:none}"))
+        self.assertNotIn("focus-removed", project_rules(".a:focus{outline:none;box-shadow:0 0 0 3px red}"))
+        self.assertNotIn("focus-removed", project_rules('<a class="outline-none focus-visible:ring-2">'))
 
     def test_remedy_only_in_a_comment_does_not_count(self):
         self.assertIn("reduced-motion", project_rules("@keyframes x{} /* todo prefers-reduced-motion */"))
@@ -114,6 +153,10 @@ class Contrast(unittest.TestCase):
 
     def test_bad_colour(self):
         self.assertEqual(run("contrast", "red", "#fff")[0], 2)
+        self.assertEqual(run("contrast", "rgb(0, 0, 300)", "#fff")[0], 2)
+
+    def test_rgb_colour(self):
+        self.assertEqual(run("contrast", "rgb(0,0,0)", "#fff")[0], 0)
 
 
 class CommandLine(unittest.TestCase):
