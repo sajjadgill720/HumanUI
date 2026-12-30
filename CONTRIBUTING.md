@@ -1,0 +1,33 @@
+# Contributing
+
+Thanks for helping. The best contributions start with a real result: a prompt, what came out, and what was wrong with it.
+
+## The one unusual rule
+
+**Don't add recommended fonts, palettes, themes or layouts to the skill.** Models copy examples. A list of ten lovely typefaces turns into the same ten typefaces in every project, which is the problem this skill exists to fix. Teach a way to choose, not a choice. A test rejects hex colours in the skill's text.
+
+## What goes where
+
+| You want to | Edit |
+| --- | --- |
+| Change the process | `skills/humanui/SKILL.md` (under 200 lines, loaded every time) |
+| Add know-how for one area | The matching file in `references/` (loaded only when needed) |
+| Name a new tell | `references/slop.md`, with the question to ask, not a ban |
+| Add a product lesson | `references/product-lessons.md`, with the source and date in `docs/research.md` |
+| Detect something automatically | `scripts/ui_check.py`, plus one failing and one passing case in `tests/test_ui_check.py` |
+| Add a reference file | Link it from `SKILL.md` and say when to read it |
+
+A checker rule is `FIX` only when it's wrong in every design. Matters of taste are `ASK`.
+
+## Before a pull request
+
+```
+python -m unittest discover tests
+python skills/humanui/scripts/ui_check.py examples
+```
+
+Both need only Python 3.9 or later. If you changed the skill's instructions, also run at least two very different prompts with and without your change, and attach screenshots. The question is whether the results differ *from each other*, as well as whether each one looks good.
+
+Update `CHANGELOG.md`. For a release, change the version in `.claude-plugin/plugin.json` to match.
+
+Be kind, criticise the work and not the person. By contributing you agree that your work is released under the [MIT License](LICENSE).

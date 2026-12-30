@@ -1,0 +1,54 @@
+"""Checks that the skill and plugin files are valid, linked and lightweight."""
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILL = ROOT / "skills" / "humanui"
+
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+
+class Package(unittest.TestCase):
+    def setUp(self):
+        self.skill = read(SKILL / "SKILL.md")
+        self.fields = dict(re.findall(r"^([a-z-]+): (.+)$", self.skill.split("---")[1], re.M))
+
+    def test_frontmatter(self):
+        self.assertEqual(self.fields["name"], SKILL.name)
+        self.assertLessEqual(len(self.fields["description"]), 1024)
+        self.assertNotRegex(self.fields["description"], r": |[<>]")
+
+    def test_skill_stays_light(self):
+        self.assertLessEqual(len(self.skill.splitlines()), 200)
+        for reference in (SKILL / "references").glob("*.md"):
+            self.assertLessEqual(len(read(reference).splitlines()), 200, reference.name)
+
+    def test_every_reference_is_linked_from_the_skill(self):
+        for reference in (SKILL / "references").glob("*.md"):
+            self.assertIn(f"references/{reference.name}", self.skill)
+
+    def test_local_links_resolve(self):
+        for page in ROOT.rglob("*.md"):
+            for target in re.findall(r"\]\(([^)#\s]+)(?:#[^)]*)?\)", read(page)):
+                if not re.match(r"[a-z]+:", target):
+                    self.assertTrue((page.parent / target).exists(), f"{page.relative_to(ROOT)} -> {target}")
+
+    def test_versions_and_names_agree(self):
+        plugin = json.loads(read(ROOT / ".claude-plugin" / "plugin.json"))
+        market = json.loads(read(ROOT / ".claude-plugin" / "marketplace.json"))
+        self.assertEqual(market["plugins"][0]["name"], plugin["name"])
+        self.assertIn(f"## {plugin['version']}", read(ROOT / "CHANGELOG.md"))
+
+    def test_skill_prescribes_no_palette(self):
+        """A recommended colour becomes the next default, so skill text holds no hex values."""
+        for page in SKILL.rglob("*.md"):
+            if "evals" not in page.parts:
+                self.assertNotRegex(read(page), r"#[0-9a-fA-F]{6}\b", page.name)
+
+
+if __name__ == "__main__":
+    unittest.main()

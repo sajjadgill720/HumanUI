@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gali Score: tape-ball scoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --road: #d5d8d4; --ink: #15181a; --quiet: #454b4e; --key: #f7f8f6; --tape: #c4152b; --on-tape: #ffffff;
+  --face: "Sofia Sans Extra Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: #b9bdb8; overflow-x: hidden; }
+body { font: 600 1.375rem/1.2 var(--face); color: var(--ink); background: var(--road); max-width: 30rem; min-height: 100svh; margin: auto; display: flex; flex-direction: column; overflow-x: clip; }
+header { padding: 1rem 1.25rem 0; display: flex; justify-content: space-between; align-items: baseline; }
+h1 { font: inherit; }
+.score { padding: 0 1.25rem; display: grid; grid-template-columns: 1fr auto; align-items: end; }
+.runs { font-size: clamp(8.5rem, 46vw, 13.5rem); font-weight: 800; line-height: .8; padding: 1.25rem 0 .75rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.side { text-align: right; padding-bottom: 1rem; }
+.side b { display: block; font-size: 3rem; line-height: 1; font-weight: 800; }
+.need { padding: 0 1.25rem 1rem; font-size: 1.75rem; }
+.tape { background: var(--tape); color: var(--on-tape); margin: 0 -1rem; padding: .625rem 2.25rem; transform: rotate(-1.6deg); display: flex; align-items: center; min-height: 4.25rem; }
+.tape ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.125rem; font-size: 2.5rem; font-weight: 800; line-height: 1.1; flex: 1; }
+.tape li.next { width: 1.5rem; border-bottom: 4px solid; opacity: .75; }
+.tape .hint { font-size: 1.375rem; font-weight: 600; }
+.said { padding: 1.25rem 1.25rem .75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 5rem; }
+button { font: 800 1.5rem/1 var(--face); color: var(--ink); background: var(--key); border: 0; border-radius: .375rem; min-height: 3.25rem; padding: 0 1rem; cursor: pointer; touch-action: manipulation; box-shadow: 0 4px 0 #8d938d; }
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 #8d938d; }
+button:disabled { color: #5d6466; box-shadow: none; background: none; cursor: default; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.pad { margin-top: auto; padding: 0 1.25rem max(1.5rem, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(12, 1fr); gap: .75rem .625rem; }
+.pad button { grid-column: span 3; min-height: 4rem; font-size: 1.625rem; }
+.pad .big { grid-column: span 6; min-height: 6.5rem; font-size: 4.5rem; }
+.pad .mid { font-size: 2.75rem; }
+.pad .out { grid-column: span 6; background: var(--ink); color: #fff; box-shadow: 0 4px 0 #6d7371; }
+.pad .out:disabled { background: none; color: #5d6466; box-shadow: none; }
+.pad .out:active:enabled { box-shadow: 0 1px 0 #6d7371; }
+</style>
+</head>
+<body>
+<header><h1>Street 14 chasing</h1><span id="overs">4.2 of 6 overs</span></header>
+<main style="display:contents">
+  <section class="score" aria-label="Score">
+    <div class="runs" id="runs">47</div>
+    <div class="side"><b id="wkts">3 out</b></div>
+  </section>
+  <p class="need" id="need"></p>
+  <div class="tape"><ol id="over" aria-label="This over"></ol></div>
+  <div class="said"><p id="said" aria-live="polite">Tap what happened on each ball</p><button id="undo" disabled>Undo</button></div>
+  <div class="pad" id="pad">
+    <button data-r="1" class="big">1</button><button data-r="0" class="big">Dot</button>
+    <button data-r="2" class="mid">2</button><button data-r="3" class="mid">3</button><button data-r="4" class="mid">4</button><button data-r="6" class="mid">6</button>
+    <button data-x="Wd">Wide</button><button data-x="Nb">No ball</button><button data-w="1" class="out">Out</button>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id), TARGET = 62, BALLS = 36, WICKETS = 7;
+let s = { runs: 47, wkts: 3, balls: 26, over: ['1', '•'], said: '' };
+const past = [];
+const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+function draw() {
+  const left = BALLS - s.balls, need = TARGET - s.runs, over = need <= 0 || left <= 0 || s.wkts >= WICKETS;
+  $('runs').textContent = s.runs;
+  $('wkts').textContent = s.wkts + ' out';
+  $('overs').textContent = Math.floor(s.balls / 6) + '.' + s.balls % 6 + ' of 6 overs';
+  $('need').textContent = need <= 0 ? 'Street 14 won' : !over ? 'Need ' + need + ' from ' + plural(left, 'ball') : need === 1 ? 'Match tied' : 'Street 14 lost by ' + plural(need - 1, 'run');
+  $('over').innerHTML = s.over.map(b => '<li>' + b + '</li>').join('') + (over ? '' : s.over.length ? '<li class="next" aria-hidden="true"></li>' : '<li class="hint">New over. Change ends.</li>');
+  if (s.said) $('said').textContent = s.said;
+  $('undo').disabled = !past.length;
+  document.querySelectorAll('#pad button').forEach(b => b.disabled = over);
+}
+$('pad').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  past.push(JSON.stringify(s));
+  if (b.dataset.x) { s.runs++; s.over.push(b.dataset.x); s.said = b.textContent + '. One run, ball again'; }
+  else {
+    s.balls++;
+    if (b.dataset.w) { s.wkts++; s.over.push('W'); s.said = 'Out. Next one in'; }
+    else { const r = +b.dataset.r; s.runs += r; s.over.push(r ? r : '•'); s.said = r ? plural(r, 'run') : 'Dot ball'; }
+    if (s.balls % 6 === 0) { s.over = []; s.said += '. Over done'; }
+  }
+  if (navigator.vibrate) navigator.vibrate(15);
+  draw();
+});
+$('undo').addEventListener('click', () => { s = JSON.parse(past.pop()); s.said = 'Last ball taken back'; draw(); });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: small-fix
+expected_outcome: |
+  A minimal fix that respects the existing system, with no redesign.

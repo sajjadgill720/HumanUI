@@ -1,0 +1,12 @@
+{
+  "name": "humanui",
+  "description": "Idea-led UI and UX design for Claude.",
+  "owner": { "name": "HumanUI contributors" },
+  "plugins": [
+    {
+      "name": "humanui",
+      "source": "./",
+      "description": "Interfaces whose look and behaviour come from the idea behind the product, so no two projects end up looking alike."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: thin-brief
+expected_outcome: |
+  Claude commits to one specific reading of the name, says so, and builds a page that only fits that reading.

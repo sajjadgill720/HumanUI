@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who to call today: Roshan Solar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --page: #ffffff; --panel: #eef3f7; --ink: #10243a; --quiet: #4d6076; --line: #c9d5df;
+  --made: #2f5d86; --lost: #f08a4b; --lost-text: #9c3f07; --action: #10243a;
+  --face: "Public Sans", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 .9375rem/1.45 var(--face); color: var(--ink); background: var(--page); font-variant-numeric: tabular-nums; }
+header { padding: 1rem 1.5rem; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; align-items: baseline; border-bottom: 1px solid var(--line); }
+h1 { font-size: 1.25rem; line-height: 1.3; }
+h2 { font-size: 1.5rem; line-height: 1.25; }
+h3 { font-size: .9375rem; margin-bottom: .375rem; }
+header p, .quiet { color: var(--quiet); }
+.work { display: grid; grid-template-columns: minmax(20rem, 5fr) 7fr; min-height: calc(100svh - 4rem); }
+.calls { border-right: 1px solid var(--line); }
+.calls ul { list-style: none; padding: 0; }
+.home { width: 100%; font: inherit; color: inherit; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: .875rem 1.5rem; display: grid; grid-template-columns: 1fr 8.5rem; gap: .125rem 1rem; align-items: center; cursor: pointer; }
+.home:hover { background: #f6f9fb; }
+.home[aria-pressed=true] { background: var(--panel); box-shadow: inset 4px 0 0 var(--ink); }
+.home b { font-size: 1rem; }
+.home .loss { color: var(--lost-text); font-weight: 600; }
+.home svg { grid-column: 2; grid-row: 1 / span 3; width: 100%; height: 3.5rem; }
+.fine { padding: 1rem 1.5rem; }
+.fine summary { cursor: pointer; font-weight: 600; min-height: 2.75rem; display: flex; align-items: center; }
+.fine summary::before { content: "+"; width: 1.25rem; font-weight: 700; }
+.fine[open] summary::before { content: "−"; }
+.detail { background: var(--panel); padding: 1.5rem clamp(1.25rem, 3vw, 2.5rem) 2.5rem; }
+.detail > * + * { margin-top: 1.25rem; }
+.detail h2 + p { margin-top: .25rem; }
+.big { width: 100%; height: auto; display: block; overflow: visible; }
+.big text { font: 400 13px var(--face); fill: var(--quiet); }
+.big .gap-label { font-weight: 700; font-size: 15px; fill: var(--lost-text); }
+.two { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem 2.5rem; }
+.two p { max-width: 34rem; }
+.act { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.act a, .act button { font: 600 1rem/1 var(--face); min-height: 2.75rem; padding: 0 1.125rem; display: inline-flex; align-items: center; border-radius: .25rem; border: 1px solid var(--action); cursor: pointer; text-decoration: none; background: none; color: var(--action); }
+.act a { background: var(--action); color: #fff; }
+.done b, .done .loss { color: var(--quiet); font-weight: 400; }
+:focus-visible { outline: 3px solid #1c74c4; outline-offset: -3px; }
+.act :focus-visible { outline-offset: 2px; }
+.back { display: none; }
+@media (max-width: 760px) {
+  .work, .two { grid-template-columns: 1fr; }
+  .calls { border: 0; }
+  .home, header, .fine { padding-inline: 1rem; }
+  .home { grid-template-columns: 1fr 6.5rem; }
+  .big text { font-size: 22px; } .big .gap-label { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+<header><h1 id="count">Call 4 homes today</h1><p>Tuesday morning, from yesterday’s sun. 40 homes in Lahore. Sample data.</p></header>
+<main class="work">
+  <section class="calls" aria-label="Homes to call, biggest loss first">
+    <ul id="list"></ul>
+    <details class="fine"><summary>36 homes made what they should</summary><p class="quiet">Every one was within 8% of what its roof can make under yesterday’s sky. Nothing to do.</p></details>
+  </section>
+  <section class="detail" id="detail" aria-label="Selected home" tabindex="-1"></section>
+</main>
+<script>
+const homes = [
+  { name: 'Nasreen Butt', area: 'Johar Town', tel: '0300 0000001', kw: 10, since: 'since Friday', why: 'Stops dead at 11:40 each day', f: h => h < 11.7 ? 1 : 0,
+    say: 'Your system has switched itself off before noon since Friday. It’s most likely the inverter protecting itself from high voltage. We can check it remotely while you’re on the phone.', bring: 'Nothing yet. Try a remote reset first, and visit if it trips again tomorrow.' },
+  { name: 'Imran Sheikh', area: 'Model Town', tel: '0300 0000002', kw: 8, since: 'for 6 days', why: 'Half the roof is silent', f: () => .5,
+    say: 'One of your two rows of panels isn’t sending any power. Your bill will go up if we leave it. When is someone home this week?', bring: 'MC4 connectors, a fuse set and the clamp meter.' },
+  { name: 'Ayesha Malik', area: 'DHA Phase 5', tel: '0300 0000003', kw: 12, since: 'getting worse for 3 weeks', why: 'Low all day, no dip', f: () => .74,
+    say: 'Your panels are making about a quarter less than they should. That pattern usually means dust. When were they last washed?', bring: 'Offer a wash. Before and after photos help.' },
+  { name: 'Tariq Mehmood', area: 'Garden Town', tel: '0300 0000004', kw: 6, since: 'new this month', why: 'Dips from 2 to 4 pm', f: h => h > 14 && h < 16.2 ? .3 : 1,
+    say: 'Something has started shading your roof in the afternoon. Has a neighbour built up, or has a tree grown?', bring: 'Ladder, and the original shading survey.' }
+];
+const RATE = 40, START = 6, END = 18, esc = s => s.replace(/&/g, '&amp;');
+const ideal = (h, kw) => kw * .8 * Math.max(0, Math.sin(Math.PI * (h - START) / (END - START))) ** 1.3;
+const hours = Array.from({ length: 121 }, (_, i) => START + i / 10);
+homes.forEach(h => {
+  h.should = hours.reduce((t, x) => t + ideal(x, h.kw) / 10, 0);
+  h.made = hours.reduce((t, x) => t + ideal(x, h.kw) * h.f(x) / 10, 0);
+  h.loss = Math.round((h.should - h.made) * RATE / 10) * 10;
+});
+homes.sort((a, b) => b.loss - a.loss);
+function curve(h, w, t, base) {
+  const x = v => (v - START) / (END - START) * w, y = v => base - v / (h.kw * .8) * (base - t);
+  const path = f => hours.map((v, i) => (i ? 'L' : 'M') + x(v).toFixed(1) + ' ' + y(f(v)).toFixed(1)).join('');
+  const should = path(v => ideal(v, h.kw)), made = path(v => ideal(v, h.kw) * h.f(v));
+  return `<path d="${should}Z" fill="var(--lost)"/><path d="${made}L${w} ${base}Z" fill="var(--made)"/><path d="${should}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+}
+let current = 0;
+const rs = n => 'Rs ' + n.toLocaleString('en-PK');
+function draw() {
+  document.getElementById('list').innerHTML = homes.map((h, i) => `<li><button class="home ${h.done ? 'done' : ''}" data-i="${i}" aria-pressed="${i === current}">
+    <b>${h.name}</b><span>${h.why}, ${h.since}</span><span class="loss">${h.done ? 'Called' : 'Losing ' + rs(h.loss) + ' a day'}</span>
+    <svg viewBox="0 0 136 56" aria-hidden="true">${curve(h, 136, 2, 54)}</svg></button></li>`).join('');
+  const left = homes.filter(h => !h.done).length;
+  document.getElementById('count').textContent = left ? `Call ${left} home${left > 1 ? 's' : ''} today` : 'Everyone has been called';
+  const h = homes[current];
+  document.getElementById('detail').innerHTML = `<div><h2>${h.name}</h2><p class="quiet">${h.area}, ${h.kw} kW</p></div>
+    <svg class="big" viewBox="0 0 700 250" role="img" aria-label="Yesterday ${h.name} made ${h.made.toFixed(0)} units out of ${h.should.toFixed(0)} possible.">
+      ${curve(h, 700, 30, 215)}<line x1="0" y1="215" x2="700" y2="215" stroke="var(--ink)"/>
+      <text x="0" y="240">6 am</text><text x="350" y="240" text-anchor="middle">noon</text><text x="700" y="240" text-anchor="end">6 pm</text>
+      <text class="gap-label" x="700" y="22" text-anchor="end">${(h.should - h.made).toFixed(0)} units missing</text>
+      <text x="0" y="22">Made ${h.made.toFixed(0)} of ${h.should.toFixed(0)} units</text></svg>
+    <div class="two"><div><h3>What to say</h3><p>${esc(h.say)}</p></div><div><h3>If you visit</h3><p>${esc(h.bring)}</p></div></div>
+    <div class="act"><a href="tel:${h.tel.replace(/ /g, '')}">Call ${h.tel}</a><button id="mark">${h.done ? 'Put back on the list' : 'Mark as called'}</button></div>`;
+}
+document.getElementById('list').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  current = +b.dataset.i; draw();
+  if (matchMedia('(max-width: 760px)').matches) document.getElementById('detail').focus();
+  else document.querySelector(`[data-i="${current}"]`).focus();
+});
+document.getElementById('detail').addEventListener('click', e => {
+  if (e.target.id !== 'mark') return;
+  homes[current].done = !homes[current].done; draw(); document.getElementById('mark').focus();
+});
+draw();
+</script>
+</body>
+</html>

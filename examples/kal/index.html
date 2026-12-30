@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kal: one line for tomorrow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..700&family=Noto+Nastaliq+Urdu:wght@600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --past: #24506b; --past-text: #e6f1f5; --past-quiet: #b7d0dc;
+  --next: #f6b93b; --next-text: #2b2005; --next-quiet: #5a4410;
+  --sans: "Anek Latin", "Segoe UI", system-ui, sans-serif;
+  --urdu: "Noto Nastaliq Urdu", "Urdu Typesetting", "Jameel Noori Nastaleeq", serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 1.125rem/1.5 var(--sans); color: var(--next-text); background: var(--next); }
+h1, h2 { font-weight: 600; line-height: 1.1; text-wrap: balance; }
+.day { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
+.side { padding: clamp(1.25rem, 4vw, 4rem); display: flex; flex-direction: column; gap: 1.25rem; overflow: hidden; }
+.past { background: var(--past); color: var(--past-text); text-align: right; align-items: flex-end; }
+.name { font-size: 1.5rem; font-weight: 700; font-stretch: 125%; }
+.sign { align-self: flex-start; margin-top: .25rem; color: inherit; font-weight: 600; }
+/* Nastaliq hangs far below the baseline, so its line needs about twice the font size. */
+.word { font: 600 clamp(6rem, min(17vw, 25svh), 18rem)/2.1 var(--urdu); margin-top: auto; padding-inline: .12em; align-self: flex-start; }
+.past .word { align-self: flex-end; }
+.when { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.15; }
+.note { min-height: 8.5rem; width: min(100%, 27rem); }
+.line { font-size: 1.375rem; line-height: 1.35; overflow-wrap: anywhere; }
+.quiet { color: var(--past-quiet); }
+.next .quiet { color: var(--next-quiet); }
+label { display: block; margin-bottom: .5rem; }
+input { width: 100%; font: 500 1.375rem/1.3 var(--sans); color: inherit; padding: .5rem 0; border: 0; border-bottom: 3px solid currentColor; background: none; border-radius: 0; }
+input::placeholder { color: var(--next-quiet); opacity: 1; }
+button, .get { display: inline-block; font: 600 1.125rem/1 var(--sans); padding: 1rem 1.375rem; margin-top: 1rem; border: 0; border-radius: 2rem; cursor: pointer; text-decoration: none; background: var(--next-text); color: #fff3d3; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+button:focus-visible, .get:focus-visible { outline-color: var(--next-text); }
+.arrive { animation: arrive .7s cubic-bezier(.2, .7, .2, 1); }
+@keyframes arrive { from { transform: translateX(50vw); } }
+.why { padding: clamp(3rem, 9vw, 7rem) clamp(1.25rem, 4vw, 4rem); display: grid; grid-template-columns: 5fr 7fr; gap: 2rem 4rem; background: #fff9ea; }
+.why h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+.why p { max-width: 36rem; }
+.why p + p { margin-top: 1rem; }
+@media (max-width: 700px) {
+  .day { grid-template-columns: 1fr; }
+  .side { gap: .75rem; }
+  .past { text-align: left; align-items: flex-start; }
+  .past .note { min-height: 5rem; }
+  .word, .past .word { font-size: 5.5rem; margin-top: 0; align-self: flex-start; }
+  .sign { display: none; }
+  .why { grid-template-columns: 1fr; }
+  @keyframes arrive { from { transform: translateY(40vh); } }
+}
+@media (prefers-reduced-motion: reduce) { .arrive { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="day" aria-label="Try Kal">
+    <div class="side past">
+      <span class="name">Kal</span>
+      <span class="word" lang="ur" dir="rtl">کل</span>
+      <h2 class="when">is yesterday</h2>
+      <div class="note" aria-live="polite">
+        <p class="quiet" id="from">You told yourself:</p>
+        <p class="line" id="yesterday">Call Ammi before work, not after.</p>
+      </div>
+    </div>
+    <div class="side next">
+      <a class="sign" href="#get">Get the app</a>
+      <span class="word" lang="ur" dir="rtl" aria-hidden="true">کل</span>
+      <h1 class="when">and also tomorrow</h1>
+      <form class="note" id="form">
+        <label for="tomorrow" id="ask">Leave yourself one line for the morning</label>
+        <input id="tomorrow" maxlength="90" autocomplete="off" placeholder="The blue folder is in the car">
+        <button>Sleep on it</button>
+      </form>
+    </div>
+  </section>
+  <section class="why" id="get">
+    <h2>One word for both days. One line between them.</h2>
+    <div>
+      <p>In Urdu, <i>kal</i> means yesterday and it means tomorrow. You know which from the rest of the sentence.</p>
+      <p>Each night you write one line to the person who wakes up. In the morning it’s there, before anything else on your phone. Then it becomes yesterday, and you write another.</p>
+      <p>There are no streaks, tags or folders. If you skip a night, the morning is just quiet.</p>
+      <a class="get" href="#get">Get Kal for your phone</a>
+      <p>Store links go here once the app is published.</p>
+    </div>
+  </section>
+</main>
+<script>
+const form = document.getElementById('form'), box = document.getElementById('tomorrow');
+const line = document.getElementById('yesterday'), from = document.getElementById('from'), ask = document.getElementById('ask');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const text = box.value.trim();
+  if (!text) { ask.textContent = 'Write a line first, even a short one'; box.focus(); return; }
+  line.textContent = text;
+  from.textContent = 'Good morning. You told yourself:';
+  ask.textContent = 'And for the next one?';
+  box.value = '';
+  line.classList.remove('arrive'); void line.offsetWidth; line.classList.add('arrive');
+});
+</script>
+</body>
+</html>
