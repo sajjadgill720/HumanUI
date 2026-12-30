@@ -33,21 +33,24 @@ h1, h2 { font-weight: 600; line-height: 1.1; text-wrap: balance; }
 label { display: block; margin-bottom: .5rem; }
 input { width: 100%; font: 500 1.375rem/1.3 var(--sans); color: inherit; padding: .5rem 0; border: 0; border-bottom: 3px solid currentColor; background: none; border-radius: 0; }
 input::placeholder { color: var(--next-quiet); opacity: 1; }
-button, .get { display: inline-block; font: 600 1.125rem/1 var(--sans); padding: 1rem 1.375rem; margin-top: 1rem; border: 0; border-radius: 2rem; cursor: pointer; text-decoration: none; background: var(--next-text); color: #fff3d3; }
+button { display: inline-block; font: 600 1.125rem/1 var(--sans); padding: 1rem 1.375rem; margin-top: 1rem; border: 0; border-radius: 2rem; cursor: pointer; text-decoration: none; background: var(--next-text); color: #fff3d3; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-button:focus-visible, .get:focus-visible { outline-color: var(--next-text); }
+button:focus-visible { outline-color: var(--next-text); }
 .arrive { animation: arrive .7s cubic-bezier(.2, .7, .2, 1); }
 @keyframes arrive { from { transform: translateX(50vw); } }
 .why { padding: clamp(3rem, 9vw, 7rem) clamp(1.25rem, 4vw, 4rem); display: grid; grid-template-columns: 5fr 7fr; gap: 2rem 4rem; background: #fff9ea; }
 .why h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
 .why p { max-width: 36rem; }
-.why p + p { margin-top: 1rem; }
+.why * + p { margin-top: 1rem; }
 @media (max-width: 700px) {
   .day { grid-template-columns: 1fr; }
-  .side { gap: .75rem; }
+  /* The word hangs at the right of both halves, so the pair reads as one and the form stays on the first screen. */
+  .side { position: relative; gap: .5rem; justify-content: flex-end; padding-block: 1.25rem; min-height: 19rem; }
+  .next { min-height: 26rem; }
   .past { text-align: left; align-items: flex-start; }
-  .past .note { min-height: 5rem; }
-  .word, .past .word { font-size: 5.5rem; margin-top: 0; align-self: flex-start; }
+  .name { position: absolute; top: 1.25rem; }
+  .past .note { min-height: 4rem; }
+  .word, .past .word { position: absolute; top: 0; right: 1rem; margin: 0; font-size: 6.25rem; }
   .sign { display: none; }
   .why { grid-template-columns: 1fr; }
   @keyframes arrive { from { transform: translateY(40vh); } }
@@ -61,7 +64,7 @@ button:focus-visible, .get:focus-visible { outline-color: var(--next-text); }
     <div class="side past">
       <span class="name">Kal</span>
       <span class="word" lang="ur" dir="rtl">کل</span>
-      <h2 class="when">is yesterday</h2>
+      <p class="when">is yesterday</p>
       <div class="note" aria-live="polite">
         <p class="quiet" id="from">You told yourself:</p>
         <p class="line" id="yesterday">Call Ammi before work, not after.</p>
@@ -84,8 +87,7 @@ button:focus-visible, .get:focus-visible { outline-color: var(--next-text); }
       <p>In Urdu, <i>kal</i> means yesterday and it means tomorrow. You know which from the rest of the sentence.</p>
       <p>Each night you write one line to the person who wakes up. In the morning it’s there, before anything else on your phone. Then it becomes yesterday, and you write another.</p>
       <p>There are no streaks, tags or folders. If you skip a night, the morning is just quiet.</p>
-      <a class="get" href="#get">Get Kal for your phone</a>
-      <p>Store links go here once the app is published.</p>
+      <p><strong>Placeholder:</strong> the store links go here once the app is published.</p>
     </div>
   </section>
 </main>
