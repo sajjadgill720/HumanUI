@@ -23,9 +23,12 @@ Strong pages often join two: a drawn subject that is also the control people use
 Draw it in code, and spend real effort: this is usually what decides whether a page looks made or generated.
 
 - Start from the outline. Filled in black, would you know what it is?
+- Give it a verb. A thing at rest is an icon; a thing in the middle of its job is a picture. Tilt, reach, gaze, weight and an open or shut part do more than extra detail.
+- Build it from separate parts in code, so parts can move and the same subject can be posed, cropped and lit differently further down.
+- Two or three large shapes first, then detail inside them. Whatever stands behind is paler, simpler and doesn't touch the subject's outline.
 - Work in three depths: something near and cropped, the subject, and a quieter distance.
 - Pick one light direction and give every shape a lighter and a darker side.
-- Repeat with variation. Draw anything that comes in numbers with a loop with small changes in size, angle and colour, never identical copies.
+- Repeat with variation. Draw anything that comes in numbers with a loop over a few different outlines, changing size, angle and colour. A row of identical copies looks like clip art.
 - Add the few details only this subject has, the ones someone who knows it would look for.
 - Join it to the page. It stands on an edge, passes behind a panel or answers a control. It doesn't float in a box.
 - Look at it at full size. Fix things that float, gaps between joints and lines through text.

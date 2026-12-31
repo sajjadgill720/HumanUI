@@ -24,66 +24,67 @@ The user's own words outrank everything here. So does an existing brand or desig
 
 **Asks.** List every question the screen must answer and job it must do, in the brief's words, plus what such a page always owes people (a shop: what is it, what does it cost, how do I buy). Mark the one or two that matter most.
 
-**Idea.** The *knack*: the twist that makes this idea this one. The *moment*: who, where, in what mood, how often. The *stakes*: what a mistake costs. The *world*: real objects, words and places around it. A thin brief needs a more specific reading, not a safer one: use every part of the name, pick the likeliest meaning and say so. Ask only if two readings lead to different products.
+**Idea.** The *knack*: the twist that makes this idea this one. The *moment*: who, where, in what mood, how often. The *stakes*: what a mistake costs. The *world*: real objects, words and places around it. A thin brief needs a more specific reading, not a safer one: pick the likeliest meaning and say so. Ask only if two readings lead to different products.
 
 **Three directions**, one short line each, that differ in what fills the first view and what people do there, not in colour. Keep the one that passes:
 
 1. **Answer test.** Each important ask has one clear answer in the first view. Several equal candidates for one answer is a fail.
 2. **Swap test.** With another product's name on it, it would stop making sense.
-3. **Costume test.** Things from its world do a job as control, content or feedback. They aren't dressing on the usual page.
+3. **Costume test.** Things from its world do a job as control, content or feedback.
 
 **Signature.** The one thing people will remember. It carries an ask or stays out of the way, and needs no decoding. In a tool used all day, keep it small.
 
 ## 2. Commit
 
-In one message, deal the type and open the guide you need: [references/look.md](references/look.md) for a page that has to win people over, [references/use.md](references/use.md) for forms, shops, dashboards or states. Then settle this in about 100 words and go straight on to the page:
+In one message, deal the type and open the guide you need: [references/look.md](references/look.md) for a page that has to win people over, [references/use.md](references/use.md) for forms, shops, dashboards or states. Then settle this, briefly except for the picture. Think that through properly before writing any code, because it decides how the page looks:
 
 ```
 Idea:       <thing + knack, and for whom>
 Asks:       <each -> where it is answered>
 Signature:  <what it is, and where it turns up again further down>
 Look:       <first view, faces, named colours, each because...>
+Picture:    <the subject, what it is doing, its parts back to front, its light, what changes when it's used>
 Rejected:   <the other two, and what each got wrong>
 ```
 
-**Type.** A face picked from memory is in every other project. Unless the brand has one, decide how the words should sound and deal some:
+**Type.** Unless the brand has a face, decide how the words should sound and deal some, because one picked from memory is in every other project:
 
 ```
 python <skill-folder>/scripts/type_pick.py "<name>" --idea "<the knack>" --voice <one> --voice <another> --used-in .
 ```
 
-The voices: `guide` plain and current, `neighbour` friendly plain speech, `host` warm and rounded, `witness` calm serious serif, `scribe` careful pen, `press` old inky type, `clerk` typewriter, `maker` wood type and slabs, `signwriter` brush and shopfront, `note` handwriting, `playground` marker and chalk. Include `guide` for tools, shops and anything read in a hurry. Take the one that suits the headline, and judge it in the rendered page. Only when the lettering is the design, add `--specimen type.html` and look first. Offline files need an embedded font or a system stack.
+The voices: `guide` plain and current, `neighbour` friendly plain speech, `host` warm and rounded, `witness` calm serious serif, `scribe` careful pen, `press` old inky type, `clerk` typewriter, `maker` wood type and slabs, `signwriter` brush and shopfront, `note` handwriting, `playground` marker and chalk. Include `guide` for tools, shops and anything read in a hurry. Take the one that suits the headline, and judge it in the rendered page. Offline files need an embedded font or a system stack.
 
 ## 3. Build
 
-**Make it worth looking at.** Pages usually fail here by being correct and plain:
+**Make it worth looking at.**
 
-- **One idea, everywhere.** Headline, picture, type and demo all say the same thing. Someone who only looked, and didn't read, would get it.
-- **Something is really drawn.** A subject with a clear outline, overlap, depth and small true details, big enough to matter. Give it room: nothing cuts across its face.
-- **Use the whole view.** Let the subject reach an edge or sit behind the words, without crossing them. In a tool, let the content grow to fill the screen. No dead slabs.
-- **The bottom is as good as the top.** Each section gets a composition of its own from the same world: the signature continued, a detail up close, a real result. If it has nothing to show or repeats a point, cut it. Four or five sections usually say it all.
-- **Lean source.** Draw a shape once and repeat it with `<use>` or a loop. Share classes, skip comments. Most pages fit in 25KB, and effort goes on the main picture.
+- **One idea, everywhere.** Headline, picture, type and demo all say the same thing.
+- **One real picture.** A single subject, large, caught **doing** what the product does, and visibly changing when someone uses it. Depth, light, true details. Words, forms and cards stand beside it, never over it.
+- **Use the whole view.** Let the subject reach an edge. In a tool, let the content grow to fill the screen. No dead slabs.
+- **The bottom is as good as the top.** Each section gets a composition of its own from the same world: a close-up, a later moment, another pose, and a last one that pays it off. Never the same drawing pasted again. Cut any that repeats a point. Four or five sections are usually enough.
+- **Spend on the drawing.** It has no size limit. Save on everything else: shared classes, no comments, fewer sections.
 - **Strong differences.** One size, one weight and one colour clearly in charge, and the rest quiet.
 
 **The floor, always:**
 
 - One obvious main action. Conventions people know stay where they expect them.
-- Real, specific words. Never invent reviews, user counts, stock levels or logos. Mark examples and assumptions **on the page**, as loudly as it would hurt to believe them: a grey note is too quiet for allergies, medicine or money. Use a small label, since an underline reads as a link, and keep notes for the owner out of the customer's copy.
+- The headline or the line above it says plainly what this is. Real, specific words. Never invent reviews, user counts, stock levels or logos. Mark examples and assumptions **on the page**, as loudly as it would hurt to believe them: a grey note is too quiet for allergies, medicine or money. Label features and rules you made up too. If you guessed what the product does, a draft line near the top says so.
 - No fake urgency, hidden costs or shaming. Build the honest version and say so.
 - Empty, loading, error, long-text and success states wherever they can happen.
 - Contrast 4.5:1 for text, 3:1 for large text and control edges. Never colour alone. Visible labels and focus, full keyboard use, targets around 44px, reduced motion respected, nothing sideways from 360px up.
 
 ## 4. Look, fix, look again
 
-`python <skill-folder>/scripts/render_check.py page.html --click "<main control>"` measures defects at 360, 768 and 1280px and saves a phone and a desktop picture, each ending with the page after that click (repeat `--click` for more steps). It takes a localhost address too. `--full` gives larger pictures if something is unclear. If you can't render, say so.
+`python <skill-folder>/scripts/render_check.py page.html --click "<main control>"` measures defects at 360, 768 and 1280px and saves a phone and a desktop picture, each ending with the page after that click (repeat `--click` for more steps). It takes a localhost address too, and `--full` gives larger pictures. If you can't render, say so.
 
 Open both pictures in one message, as a stranger with a job:
 
 1. **Answers.** On the first phone screen, is each important one there without scrolling? Is anything louder than it?
-2. **Looks.** What would someone point at? Then the lower half: would you be proud to show it on its own?
+2. **Looks.** What would someone point at? Is the subject alive or stiff, clear or covered? Would you show the lower half on its own? Name the one change that would lift the page most, and make it in the same edit as the faults.
 3. **Faults.** Collisions, clipped type, empty areas, labels over lines, odd stacking.
 4. **After the click**, is it clear what happened?
 
-Fix it all in one edit and render again in the same command. `FIX` lines are defects, `ASK` lines are questions. Look once more only at the width you changed most, then stop: a third round is only for a defect. In a larger project, `scripts/ui_check.py <files>` checks source for states you didn't render.
+Fix it all in one edit and render again in the same command. `FIX` lines are defects, `ASK` lines are questions. Look once more at the width you changed most, then stop. In a larger project, `scripts/ui_check.py <files>` checks source for states you didn't render.
 
 Finish with a few lines: what the idea led to, what you assumed, what you didn't check.

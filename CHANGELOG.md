@@ -2,6 +2,14 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.7.0
+
+- Better pictures in the same four steps. The main subject is planned part by part before any code, shown doing the product's job, never covered, and posed differently each time it returns. The single fixing step also makes the one change that lifts the page most.
+- The limits on planning and page size from 0.6.0 no longer apply to the drawing. They had made pictures stiff and turned rows of different objects into identical copies.
+- The headline, or the line above it, says plainly what the page is.
+- Made-up features and rules are labelled, not only prices and dates, and a guessed product says so near the top. Judges found this missing.
+- A first draft of this version missed its target and was reworked. The rework beat 0.5.0 in 7 of 9 blind rankings, 8.8 against 8.4 for looks. See `docs/research.md`.
+
 ## 0.6.0
 
 - Faster and cheaper builds: four working steps instead of about ten, with the plan and the page size kept in check.
