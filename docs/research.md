@@ -201,6 +201,24 @@ Three new blind judges then compared all nine pages under new names. The rule, s
 
 It passed, narrowly on visuals: a little drawing quality was traded for the saving. It won the library screen with every judge and lost the landing page to 0.5.0 with every judge, for a crowded picture. Judges also disliked guesses marked with dashed underlines. Rules for both, and for clicking several controls in one check, were added afterwards and have not been retested. These briefs were not new, so this tests for lost quality and isn't a fresh win.
 
+### A second attempt, which failed
+
+The aim was a quarter less writing time than 0.8.0 with the same looks, on three new briefs (an app called Halfpenny, a kayak hire and a school bus office). Two sets of instructions were tried, one build each per brief:
+
+| Writing time for three pages | Seconds |
+| --- | --- |
+| 0.8.0 | 904 |
+| Write code only once, reuse the drawing's parts, fewer sections, every state checked in one run | 869 |
+| The same, and everything except the drawing limited to about 12KB | 897 |
+
+Neither came close, and single briefs moved both ways, so both were dropped without judging their looks. What the logs showed:
+
+- About three quarters of the writing time is one step: thinking the page through and writing it.
+- Drawing is often not most of that. Styles, script and text were 44% to 96% of the code on these nine pages, and asking for less of it didn't produce much less.
+- The minutes given for rounds four and five are too high for one person building one page. Many builds ran at once, which slowed the page check from about 11 seconds to between 40 and 100. With three at a time, 0.8.0 took 4.4, 6.6 and 7.3 minutes.
+
+The page check kept one improvement from this: a view after every step. It hasn't been shown to save time.
+
 ## The evaluation cases that had never been run
 
 `claude plugin eval` refuses to give a case a shell on Windows, so four cases were built by separate agents (Claude Sonnet 5.6, one run each, no baseline) on 31 December 2026 and graded by the model that maintains the skill, which is not independent.

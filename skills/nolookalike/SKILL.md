@@ -76,7 +76,7 @@ The voices: `guide` plain and current, `neighbour` friendly plain speech, `host`
 
 ## 4. Look, fix, look again
 
-`python <skill-folder>/scripts/render_check.py page.html --click "<main control>"` measures defects at 360, 768 and 1280px and saves a phone and a desktop picture, each ending with the page after that click (repeat `--click` for more steps). It takes a localhost address too, and `--full` gives larger pictures. If you can't render, say so.
+`python <skill-folder>/scripts/render_check.py page.html --click "<main control>"` measures defects at 360, 768 and 1280px and saves a phone and a desktop picture, ending with a view after each step. Repeat `--click`, and add `--fill "<field>=<text>"` for forms, to see all states in one run. Localhost works too. If you can't render, say so.
 
 Open both pictures in one message, as a stranger with a job:
 

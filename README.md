@@ -107,6 +107,7 @@ Both are optional and useful without Claude. They need Python 3.9 or later and n
 
 ```
 python skills/nolookalike/scripts/render_check.py page.html
+python skills/nolookalike/scripts/render_check.py page.html --fill "#email=a@b.co" --click "#send"
 python skills/nolookalike/scripts/render_check.py http://localhost:3000/pricing
 ```
 

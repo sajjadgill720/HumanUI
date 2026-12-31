@@ -2,7 +2,8 @@
 """Render a page at several widths, save screenshots, and measure what was drawn.
 
     python render_check.py page.html
-    python render_check.py page.html --click "#book"        also show the page after clicking that; repeat for more steps
+    python render_check.py page.html --click "#book" --fill "#email=a@b.co" --click "#send"
+                                                           also show the page after each of these steps, done in order
     python render_check.py page.html --full                 full-size pictures of every width
     python render_check.py http://localhost:3000/pricing
 
@@ -48,7 +49,7 @@ f.onload = () => setTimeout(async () => {
     const w = f.contentWindow;
     await w.document.fonts.ready;
     const code = await (await fetch('%(prefix)scheck.js')).text(), click = %(click)s;
-    out = { missing: click.slice(0, 1).find(step => !w.document.querySelector(step)), findings: w.eval(code), height: w.document.documentElement.scrollHeight };
+    out = { missing: click.slice(0, 1).map(step => step[0]).find(at => !w.document.querySelector(at)), findings: w.eval(code), height: w.document.documentElement.scrollHeight };
   } catch (error) { out = { error: String(error) }; }
   document.getElementById('result').textContent = 'NOLOOKALIKE' + JSON.stringify(out) + 'END';
 }, 1500);
@@ -60,19 +61,29 @@ div{width:calc(%(width)dpx*%(scale)s);height:calc(%(height)dpx*%(scale)s);overfl
 iframe{border:0;width:%(width)dpx;height:%(height)dpx;background:#fff;transform:scale(%(scale)s);transform-origin:0 0}</style><body>
 <script>
 // One copy at a time: several animated copies running together stall each other for minutes.
-const click = %(click)s;
+const steps = %(click)s;
 const show = ([y, ...rest]) => {
   if (y === undefined) return;
   const f = document.createElement('iframe'), box = document.createElement('div');
   f.src = '%(src)s';
   f.onload = () => {
     const go = () => {
-      if (y !== 'click') return f.contentWindow.scrollTo({ top: y, behavior: 'instant' });
-      if (!f.used) click.forEach((step, i) => setTimeout(() => f.contentDocument.querySelector(step)?.click(), i * 250));
+      if (y >= 0) return f.contentWindow.scrollTo({ top: y, behavior: 'instant' });
+      if (f.used) return;
       f.used = true;
+      steps.slice(0, -y).forEach(([at, text], i) => setTimeout(() => {
+        const el = f.contentDocument.querySelector(at), w = f.contentWindow;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > w.innerHeight) el.scrollIntoView({ block: 'center', behavior: 'instant' });
+        if (text === null) return el.click();
+        const kind = el.tagName === 'SELECT' ? w.HTMLSelectElement : el.tagName === 'TEXTAREA' ? w.HTMLTextAreaElement : w.HTMLInputElement;
+        Object.getOwnPropertyDescriptor(kind.prototype, 'value').set.call(el, text);   // the way frameworks notice
+        for (const type of ['input', 'change']) el.dispatchEvent(new w.Event(type, { bubbles: true }));
+      }, i * 250));
     };
     go(); setTimeout(go, 600);
-    setTimeout(() => { f.contentWindow.requestAnimationFrame = () => 0; show(rest); }, 1800);
+    setTimeout(() => { f.contentWindow.requestAnimationFrame = () => 0; show(rest); }, 1800 + (y < 0 ? -y * 250 : 0));
   };
   box.append(f); document.body.append(box);
 };
@@ -114,7 +125,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path.path.startswith(PREFIX):
             q = {k: v[0] for k, v in parse_qs(path.query).items()}
             values = {"src": html.escape(q["src"]), "width": int(q["width"]), "height": int(q["height"]), "prefix": PREFIX,
-                      "columns": int(q.get("columns", 1)), "offsets": json.dumps([y if y == "click" else int(y) for y in q.get("offsets", "0").split(",")]),
+                      "columns": int(q.get("columns", 1)), "offsets": json.dumps([int(y) for y in q.get("offsets", "0").split(",")]),
                       "scale": float(q.get("scale", 1)), "click": json.dumps(json.loads(q.get("click", "[]"))).replace("<", "\\u003c")}
             return self.reply(((SHOW if path.path.endswith("show") else MEASURE) % values).encode())
         if not self.origin:
@@ -140,10 +151,10 @@ def is_blank(picture):
     return len(set(zlib.decompress(packed))) < 6
 
 
-def run_browser(browser, url, size, *extra):
+def run_browser(browser, url, size, *extra, wait=20000):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) if sys.version_info >= (3, 10) else tempfile.TemporaryDirectory() as profile:
         command = [browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check",
-                   "--disable-extensions", f"--user-data-dir={profile}", f"--window-size={size[0]},{size[1]}", "--virtual-time-budget=20000", *extra, url]
+                   "--disable-extensions", f"--user-data-dir={profile}", f"--window-size={size[0]},{size[1]}", f"--virtual-time-budget={wait}", *extra, url]
         if hasattr(os, "geteuid") and os.geteuid() == 0:
             command.insert(1, "--no-sandbox")  # Chrome refuses to start as root otherwise, as in most containers
         return subprocess.run(command, capture_output=True, timeout=50).stdout.decode("utf-8", "replace")
@@ -160,15 +171,14 @@ def check_width(browser, base, src, width, out, stem, click=None, full=False):
     if "error" in result:
         raise RuntimeError(f"at {width}px: {result['error']}")
     if result.get("missing"):
-        raise RuntimeError(f"nothing on the page matches --click {result['missing']}")
+        raise RuntimeError(f"nothing on the page matches {result['missing']}")
     views = max(1, -(-result["height"] // height))
     shown = min(views, MOST_VIEWS)
     last = max(0, result["height"] - height)
     offsets = [round(i * last / (shown - 1)) for i in range(shown)] if shown > 1 else [0]
     if views <= MOST_VIEWS:
         offsets = [min(i * height, last) for i in range(shown)]
-    if click:
-        offsets.append("click")
+    offsets += [-n for n in range(1, len(click or []) + 1)]  # a view after each step
     tiles = len(offsets)
     columns = min(tiles, 4 if width < 600 else 3 if width < 1000 else 2)
     rows = -(-tiles // columns)
@@ -179,11 +189,19 @@ def check_width(browser, base, src, width, out, stem, click=None, full=False):
     try:
         if pictured:
             run_browser(browser, f"{base}{PREFIX}show?{query}&scale={scale}&columns={columns}&offsets={','.join(map(str, offsets))}",
-                        (int(columns * (width * scale + 8) - 8), int(rows * (height * scale + 8) - 8)), f"--screenshot={picture}")
+                        (int(columns * (width * scale + 8) - 8), int(rows * (height * scale + 8) - 8)), f"--screenshot={picture}", wait=sum(3000 + 250 * max(0, -y) for y in offsets))
     except subprocess.TimeoutExpired:
         pass  # keep the measurements and the other widths; the missing picture is reported
     return {"width": width, "page_height": result["height"], "screens": views, "shown": shown, "pictured": pictured,
             "screenshot": str(picture) if picture.exists() and not is_blank(picture) else None, "findings": result["findings"]}
+
+
+def filling(step):
+    """Splits '#email=a@b.co' or '[name="email"]=a@b.co' at the first = outside square brackets."""
+    match = re.match(r"((?:\[[^\]]*\]|[^=\[])+)=(.*)", step, re.S)
+    if not match:
+        raise argparse.ArgumentTypeError("use SELECTOR=TEXT, such as #email=a@b.co")
+    return [match.group(1).strip(), match.group(2)]
 
 
 def main(argv=None):
@@ -194,7 +212,8 @@ def main(argv=None):
     parser.add_argument("page", help="an HTML file, or an address on localhost")
     parser.add_argument("--out", default="ui-shots", help="folder for screenshots (default: ui-shots)")
     parser.add_argument("--widths", default="360,768,1280")
-    parser.add_argument("--click", action="append", help="CSS selector of the main control: adds a last picture of the page after clicking it. Repeat to click several in turn")
+    parser.add_argument("--click", action="append", type=lambda at: [at, None], help="CSS selector to click: adds a picture of the page after it. Repeat for several steps")
+    parser.add_argument("--fill", action="append", dest="click", type=filling, metavar="SELECTOR=TEXT", help="types into a field, or picks an option by its value, as a step between clicks")
     parser.add_argument("--full", action="store_true", help="full-size pictures, tablet width included")
     parser.add_argument("--root", help="folder that / means, if the page uses paths like /img/a.png")
     parser.add_argument("--browser", help="path to Chrome, Edge or Chromium")

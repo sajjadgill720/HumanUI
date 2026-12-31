@@ -2,9 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## 0.8.1
 
 - The README shows more finished pages and installs with one command.
+- `render_check.py` shows the page after every `--click`, not only the last, and `--fill "#email=a@b.co"` types into a field first. One run now covers every state.
+- Two attempts to make builds faster by changing the instructions didn't work, and were dropped. See `docs/research.md`.
 - Added an icon: the two o's in "look", as eyes that don't match.
 
 ## 0.8.0

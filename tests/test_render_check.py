@@ -78,6 +78,19 @@ const c = document.querySelector('canvas').getContext('2d'); let n = 0;
                 self.assertEqual(render_check.main([str(file), "--widths", "360", "--out", folder, "--click", "#nope"]), 2)
             self.assertIn("#nope", problem.getvalue())
 
+    def test_every_step_gets_its_own_view(self):
+        page = GOOD.replace("<h1>", """<h1 id="h">""").replace("</body>", """<form><input id="mail" aria-label="Mail" oninput="document.getElementById('h').textContent=this.value"></form></body>""")
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "p.html"
+            file.write_text(page, encoding="utf-8")
+            tall = []
+            for steps in ([], ["--fill", "#mail=a@b.co"], ["--fill", "#mail=a=b"] + ["--click", "#h"] * 5):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(render_check.main([str(file), "--widths", "360", "--out", folder, *steps]), 0)
+                tall.append(Path(folder, "p-360.png").read_bytes()[16:24])
+            self.assertEqual(len(set(tall)), 3)
+        self.assertEqual(render_check.filling('[name="a=b"]=x=y'), ['[name="a=b"]', "x=y"])
+
     def test_dead_areas_are_questioned_and_hidden_boxes_put_back(self):
         block = '<div style="height:900px;overflow:hidden;position:relative">%s<p style="margin:0">Top</p><p style="position:absolute;top:1200px">Hidden</p></div>'
         found = lambda inside: {f["rule"] for f in self.check(HEAD + "</style></head><body><h1>T</h1>" + block % inside + "</body></html>", "--widths", "1280")[1]["findings"]}
