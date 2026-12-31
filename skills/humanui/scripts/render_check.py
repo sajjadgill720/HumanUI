@@ -56,12 +56,19 @@ SHOW = """<!DOCTYPE html><meta charset="utf-8"><style>
 body{margin:0;background:#888;display:grid;gap:8px;grid-template-columns:repeat(%(columns)d,%(width)dpx)}
 iframe{border:0;width:%(width)dpx;height:%(height)dpx;background:#fff}</style><body>
 <script>
-for (const y of %(offsets)s) {
+// One copy at a time: several animated copies running together stall each other for minutes.
+const show = ([y, ...rest]) => {
+  if (y === undefined) return;
   const f = document.createElement('iframe');
   f.src = '%(src)s';
-  f.onload = () => { const go = () => f.contentWindow.scrollTo({ top: y, behavior: 'instant' }); go(); setTimeout(go, 600); };
+  f.onload = () => {
+    const go = () => f.contentWindow.scrollTo({ top: y, behavior: 'instant' });
+    go(); setTimeout(go, 600);
+    setTimeout(() => { f.contentWindow.requestAnimationFrame = () => 0; show(rest); }, 1800);
+  };
   document.body.append(f);
-}
+};
+show(%(offsets)s);
 </script>"""
 
 
@@ -127,7 +134,7 @@ def is_blank(picture):
 def run_browser(browser, url, size, *extra):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) if sys.version_info >= (3, 10) else tempfile.TemporaryDirectory() as profile:
         command = [browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check",
-                   "--disable-extensions", f"--user-data-dir={profile}", f"--window-size={size[0]},{size[1]}", "--virtual-time-budget=9000", *extra, url]
+                   "--disable-extensions", f"--user-data-dir={profile}", f"--window-size={size[0]},{size[1]}", "--virtual-time-budget=20000", *extra, url]
         if hasattr(os, "geteuid") and os.geteuid() == 0:
             command.insert(1, "--no-sandbox")  # Chrome refuses to start as root otherwise, as in most containers
         return subprocess.run(command, capture_output=True, timeout=50).stdout.decode("utf-8", "replace")
@@ -152,8 +159,12 @@ def check_width(browser, base, src, width, out, stem):
     columns = min(shown, 4 if width < 600 else 3 if width < 1000 else 2)
     rows = -(-shown // columns)
     picture = out / f"{stem}-{width}.png"
-    run_browser(browser, f"{base}{PREFIX}show?{query}&columns={columns}&offsets={','.join(map(str, offsets))}",
-                (columns * (width + 8) - 8, rows * (height + 8) - 8), f"--screenshot={picture}")
+    picture.unlink(missing_ok=True)  # an old picture must not pass for a new one
+    try:
+        run_browser(browser, f"{base}{PREFIX}show?{query}&columns={columns}&offsets={','.join(map(str, offsets))}",
+                    (columns * (width + 8) - 8, rows * (height + 8) - 8), f"--screenshot={picture}")
+    except subprocess.TimeoutExpired:
+        pass  # keep the measurements and the other widths; the missing picture is reported
     return {"width": width, "page_height": result["height"], "screens": views, "shown": shown,
             "screenshot": str(picture) if picture.exists() and not is_blank(picture) else None, "findings": result["findings"]}
 

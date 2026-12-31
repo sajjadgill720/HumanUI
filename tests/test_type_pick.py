@@ -31,6 +31,11 @@ class Pool(unittest.TestCase):
             if row.get("reading"):
                 self.assertGreaterEqual(type_pick.heaviest(row), 600, row["name"])
 
+    def test_the_plain_voice_can_carry_a_whole_page(self):
+        for row in type_pick.pool():
+            if row["voice"] == "guide":
+                self.assertTrue(row.get("reading") and row["kind"] == "Sans Serif", row["name"])
+
 
 class Deal(unittest.TestCase):
     def names(self, *args, **kwargs):
@@ -59,6 +64,16 @@ class Deal(unittest.TestCase):
         self.assertNotIn(first, self.names("Kal", ["host"], avoid={first}))
 
 
+class Instructions(unittest.TestCase):
+    def test_no_example_names_a_voice(self):
+        """Claude copies the example: 'host' and 'maker' in the command once put both landing pages in slabs."""
+        skill = Path(type_pick.__file__).resolve().parent.parent
+        for page in [skill / "SKILL.md", *(skill / "references").glob("*.md"), Path(type_pick.__file__)]:
+            for line in page.read_text(encoding="utf-8").splitlines():
+                if "type_pick.py" in line:
+                    self.assertNotRegex(line, r"--voice (?:" + "|".join(type_pick.VOICES) + r")\b", page.name)
+
+
 class CommandLine(unittest.TestCase):
     def test_skips_faces_the_project_already_uses(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -75,6 +90,12 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(run("Kal", "--voice", "host", "--used-in", "no-such-folder")[0], 2)
         self.assertEqual(run("Kal", "--voice", "note", "--script", "arabic")[0], 1)
         self.assertEqual(run("--voices")[0], 0)
+
+    def test_idea_changes_the_deal_and_is_repeatable(self):
+        deals = {run("Kal", "--voice", "guide", *idea)[1] for idea in ([], ["--idea", "tomorrow and yesterday share a word"], ["--idea", "one word a day"])}
+        self.assertEqual(len(deals), 3)
+        again = [run("Kal", "--voice", "guide", "--idea", "one word a day")[1] for _ in range(2)]
+        self.assertEqual(again[0], again[1])
 
 
 if __name__ == "__main__":

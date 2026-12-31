@@ -53,6 +53,19 @@ class Rendered(unittest.TestCase):
         self.assertGreater(result["screens"], 1)
         self.assertTrue(result["screenshot"])
 
+    def test_a_page_that_never_stops_drawing_is_still_pictured(self):
+        moving = GOOD.replace("<p>End</p>", """<canvas width="1400" height="4000" style="width:100%"></canvas><p>End</p><script>
+const c = document.querySelector('canvas').getContext('2d'); let n = 0;
+(function draw() { c.fillStyle = `hsl(${n++} 50% 50%)`; for (let i = 0; i < 400; i++) c.fillRect(i * 3, (n + i * 7) % 4000, 40, 40); requestAnimationFrame(draw); })();
+</script>""")
+        self.assertTrue(self.check(moving)[1]["screenshot"])
+
+    def test_dead_areas_are_questioned_and_hidden_boxes_put_back(self):
+        block = '<div style="height:900px;overflow:hidden;position:relative">%s<p style="margin:0">Top</p><p style="position:absolute;top:1200px">Hidden</p></div>'
+        found = lambda inside: {f["rule"] for f in self.check(HEAD + "</style></head><body><h1>T</h1>" + block % inside + "</body></html>", "--widths", "1280")[1]["findings"]}
+        self.assertIn("dead-area", found(""))
+        self.assertNotIn("dead-area", found('<svg style="position:absolute;top:0" width="1280" height="900" aria-hidden="true"></svg>'))
+
     def test_dev_server_address(self):
         with tempfile.TemporaryDirectory() as folder:
             (Path(folder) / "shop.html").write_text(GOOD, encoding="utf-8")

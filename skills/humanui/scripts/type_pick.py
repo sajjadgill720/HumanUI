@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Deal typeface candidates for one project, from a large pool of faces that show a human hand.
+"""Deal typeface candidates for one project: faces that show a human hand, and a plain voice for when they'd get in the way.
 
-    python type_pick.py "Rooftop Honey" --voice host --voice maker
-    python type_pick.py "Kal" --voice note --script arabic --used-in . --specimen type.html --text "And also tomorrow"
+    python type_pick.py "<name>" --idea "<what is particular about it>" --voice <one> --voice <another>
+    python type_pick.py "<name>" --voice <one> --script arabic --used-in . --specimen type.html --text "And also tomorrow"
     python type_pick.py --voices
 
-The deal depends on the project's name, so different projects get different faces and the same project
+The deal depends on the project's name and idea, so different projects get different faces and the same project
 always gets the same ones. That is the point: without it, every project ends up in the first face that comes to mind.
 Nothing here goes online. The links it prints load the fonts from Google Fonts.
 """
@@ -19,6 +19,7 @@ from pathlib import Path
 from urllib.parse import quote_plus
 
 VOICES = {
+    "guide": "clear, current sans; says it and gets out of the way",
     "scribe": "a careful pen; learned, ceremonial, literary",
     "press": "ink and metal type; old, bookish, a little uneven",
     "host": "warm and rounded by hand; welcomes you in",
@@ -115,6 +116,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("project", nargs="?", help="the product's name, or a few words of the brief")
     parser.add_argument("--voice", action="append", choices=VOICES, help="how the words should sound; give two or three")
+    parser.add_argument("--idea", default="", help="what is particular about it, in a few words; changes the deal")
     parser.add_argument("--voices", action="store_true", help="list the voices")
     parser.add_argument("--script", choices=sorted({s for r in pool() for s in r["scripts"]}), help="writing system the face must cover, besides Latin")
     parser.add_argument("--used-in", help="project folder: skip faces its pages already use")
@@ -135,7 +137,8 @@ def main(argv=None):
         print(f"no such folder: {options.used_in}", file=sys.stderr)
         return 2
     used = in_use(options.used_in, pool()) if options.used_in else set()
-    pairs = deal(options.project, list(dict.fromkeys(options.voice)), options.script, used | set(options.avoid), max(1, options.count))
+    seed = f"{options.project}|{options.idea.strip()}" if options.idea.strip() else options.project
+    pairs = deal(seed, list(dict.fromkeys(options.voice)), options.script, used | set(options.avoid), max(1, options.count))
     if not pairs:
         print("Nothing fits. Try another voice, or drop --script and add a companion face.", file=sys.stderr)
         return 1

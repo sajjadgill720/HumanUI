@@ -11,6 +11,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "skills" / "humanui" / "scripts" / "fonts.json"
 VOICES = {
+    "guide": "Hanken Grotesk|Instrument Sans|Schibsted Grotesk|Onest|Figtree|Public Sans|Red Hat Text|Libre Franklin|Albert Sans|Be Vietnam Pro|Golos Text|Commissioner|Atkinson Hyperlegible Next|Bricolage Grotesque|Familjen Grotesk|Wix Madefor Text|Radio Canada|Reddit Sans|Sofia Sans|IBM Plex Sans Arabic|Hind|Mukta",
     "scribe": "Alegreya|Vollkorn|Almendra|Kurale|Grenze|Texturina|Fondamento|Philosopher|Inknut Antiqua|Simonetta|Aref Ruqaa|Eczar|Piazzolla|El Messiri|Amiri|Gulzar",
     "press": "IM Fell English|IM Fell DW Pica|Goudy Bookletter 1911|Sorts Mill Goudy|Linden Hill|Averia Serif Libre|Buenard|Caudex|Libre Caslon Condensed|Radley|Neuton|Zen Antique|Scheherazade New",
     "host": "Overlock|Laila|Capriola|Cantora One|Merienda|Amarante|Artifika|Quando|Sansita|Averia Sans Libre|Kreon|Lemonada|Paprika|Salsa|Marhey|Kotta One",
@@ -45,7 +46,7 @@ def main():
             row = {"name": name, "voice": voice, "kind": entry["category"],
                    "weights": f"{axis['min']:g}..{axis['max']:g}" if axis else weights,
                    "scripts": [s for s in SCRIPTS if s in entry["subsets"]]}
-            if name in READING and (axis["max"] if axis else weights[-1]) >= 600:
+            if (name in READING or voice == "guide") and (axis["max"] if axis else weights[-1]) >= 600:
                 row["reading"] = True
             if name in OLD_FIGURES:
                 row["old_figures"] = True

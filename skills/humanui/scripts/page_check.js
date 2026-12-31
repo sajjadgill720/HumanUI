@@ -68,6 +68,8 @@
 
   // Text
   const smooth = root.style.scrollBehavior; root.style.scrollBehavior = 'auto';
+  // scrollIntoView also moves boxes that hide their overflow, so remember where those were.
+  const inner = all.filter(e => e.scrollHeight > e.clientHeight || e.scrollWidth > e.clientWidth).map(e => [e, e.scrollLeft, e.scrollTop]);
   let unmeasured = 0;
   const texts = drawn.filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim())).slice(0, 1500);
   for (const el of texts) {
@@ -99,6 +101,7 @@
     const large = size >= 24 || (size >= 18.66 && +s.fontWeight >= 700);
     if (r < (large ? 3 : 4.5) - .005) add('FIX', 'contrast', `Text contrast is too low: 4.5:1 needed, 3:1 for large text. First one is ${r.toFixed(2)}:1.`, el);
   }
+  inner.forEach(([e, left, top]) => e.scrollTo({ left, top, behavior: 'instant' }));
   scrollTo(startX, startY); root.style.scrollBehavior = smooth;
   if (unmeasured) { add('ASK', 'text-on-picture', 'Text on a picture or gradient. Contrast can\'t be measured: look at it.'); found.get('text-on-picture').count = unmeasured; }
 
@@ -119,6 +122,31 @@
     if (s.display === 'inline' && el.parentElement.textContent.trim().length > el.textContent.trim().length + 10) continue;  // a link inside a sentence
     if (side < 23.5) add('FIX', 'tiny-target', 'Target smaller than 24px. Aim for about 44px.', el);
     else if (side < 40 && wide < 600) add('ASK', 'small-target', 'Target under about 44px on a phone. Is it used often, or near others?', el);
+  }
+
+  // Dead areas on wide screens: the largest block, up to one screen tall, with no text, picture or control in it
+  if (wide >= 1000) {
+    const step = 40, across = Math.floor(wide / step), down = Math.min(400, Math.floor(Math.max(root.scrollHeight, innerHeight) / step));
+    const full = Array.from({ length: down }, () => new Uint8Array(across));
+    const pinned = e => { for (let p = e; p && p !== document.body; p = p.parentElement) if (/fixed|sticky/.test(style(p).position)) return true; return false; };
+    const fill = (r, el) => {
+      const all = pinned(el);                                            // follows the reader down, so it fills every screen
+      for (let y = all ? 0 : Math.max(0, Math.floor((r.top + scrollY) / step)); y < (all ? down : Math.min(down, Math.ceil((r.bottom + scrollY) / step))); y++)
+        for (let x = Math.max(0, Math.floor(r.left / step)); x < Math.min(across, Math.ceil(r.right / step)); x++) full[y][x] = 1;
+    };
+    for (const el of texts) for (const n of el.childNodes) if (n.nodeType === 3 && n.data.trim()) {
+      const range = document.createRange(); range.selectNodeContents(n); [...range.getClientRects()].forEach(r => fill(r, el));
+    }
+    drawn.filter(e => /^(IMG|SVG|CANVAS|VIDEO|IFRAME|INPUT|SELECT|TEXTAREA|BUTTON)$/i.test(e.tagName) || style(e).backgroundImage.includes('url(')).forEach(e => fill(e.getBoundingClientRect(), e));
+    let best = { area: 0 };
+    const tall = new Array(across).fill(0), most = Math.floor(innerHeight / step);
+    for (let y = 0; y < down; y++) {
+      for (let x = 0; x < across; x++) tall[x] = full[y][x] ? 0 : Math.min(most, tall[x] + 1);
+      for (let x = 0; x < across; x++) for (let end = x, low = most; end < across && (low = Math.min(low, tall[end])); end++)
+        if (low >= 6 && end - x + 1 >= across * .35 && low * (end - x + 1) > best.area) best = { area: low * (end - x + 1), w: end - x + 1, h: low, x, y: y - low + 1 };
+    }
+    if (best.area >= across * most * .24)
+      add('ASK', 'dead-area', `About ${best.w * step} by ${best.h * step}px with nothing in it, ${best.x * step}px across and ${best.y * step}px down. Is that rest, or left over?`);
   }
 
   // Document

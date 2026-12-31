@@ -105,6 +105,19 @@ class Rules(unittest.TestCase):
         self.assertNotIn("transition-all", rules("a{transition:opacity .3s}"))
         self.assertIn("indigo-gradient", rules(":root{--a:#6366f1}h1{background:linear-gradient(90deg,var(--a),#fff)}"))
 
+    def test_every_way_of_writing_a_colour_is_read(self):
+        for stop in ("hsl(262 83% 58%)", "hsl(262, 83%, 58%)", "oklch(55% .25 290)", "oklch(0.55 0.25 290)", "rgb(124, 58, 237)", "#7c3aed"):
+            self.assertIn("indigo-gradient", rules(f"a{{background:linear-gradient({stop}, #fff)}}"), stop)
+        for stop in ("hsl(20 83% 58%)", "oklch(70% .15 60)", "#1d4ed8", "#14143c"):
+            self.assertNotIn("indigo-gradient", rules(f"a{{background:linear-gradient({stop}, #fff)}}"), stop)
+        self.assertIn("low-contrast", rules("p{color:oklch(85% 0 0);background:hsl(0 0% 100%)}"))
+        self.assertNotIn("low-contrast", rules("p{color:oklch(30% 0 0);background:hsl(0 0% 100%)}"))
+
+    def test_three_equal_columns_written_out(self):
+        self.assertIn("three-equal", rules(".g{grid-template-columns: 1fr 1fr 1fr}"))
+        for other in ("1fr 1fr", "1fr 1fr 1fr 1fr", "2fr 1fr 1fr", "1fr 1fr 1fr 80px"):
+            self.assertNotIn("three-equal", rules(f".g{{grid-template-columns: {other}}}"), other)
+
     def test_component_field_with_an_id_gets_the_benefit_of_the_doubt(self):
         self.assertEqual(ui_check.check_text('<input id={id} />', "Field.tsx"), [])
 
@@ -154,6 +167,10 @@ class Contrast(unittest.TestCase):
     def test_bad_colour(self):
         self.assertEqual(run("contrast", "red", "#fff")[0], 2)
         self.assertEqual(run("contrast", "rgb(0, 0, 300)", "#fff")[0], 2)
+
+    def test_oklch_and_hsl_match_known_values(self):
+        for colour, expected in (("oklch(62.8% 0.2577 29.23)", "#ff0000"), ("oklch(100% 0 0)", "#ffffff"), ("hsl(120 100% 25%)", "#008000")):
+            self.assertAlmostEqual(ui_check.luminance(colour), ui_check.luminance(expected), delta=0.004)
 
     def test_rgb_colour(self):
         self.assertEqual(run("contrast", "rgb(0,0,0)", "#fff")[0], 0)

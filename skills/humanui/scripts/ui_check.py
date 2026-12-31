@@ -12,6 +12,7 @@ It reads source text and can't see the page: use render_check.py for that.
 import argparse
 import colorsys
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -36,7 +37,7 @@ RULES = [
      "Clickable element that keyboards can't reach. Use a button or link."),
     ("lorem", "FIX", 1, r"\blorem ipsum\b", "Placeholder text. Write real content."),
     ("indigo-gradient", "ASK", 1,
-     r"gradient\([^;{}]{0,300}#(?:6366f1|8b5cf6|7c3aed|a855f7|667eea|764ba2|4f46e5)|\bfrom-(?:indigo|violet|purple)-\d+",
+     r"gradient\([^;{}]{0,300}|\bfrom-(?:indigo|violet|purple)-\d+",
      "Indigo or purple gradient. What in this subject is that colour?"),
     ("gradient-text", "ASK", 1, r"background-clip\s*:\s*text|\bbg-clip-text\b",
      "Gradient text. Does the colour say something about these words?"),
@@ -52,7 +53,7 @@ RULES = [
      "Repeated glass panels. Is something meaningful behind them?"),
     ("arrow-links", "ASK", 3, r"(?:\u2192|&rarr;)\s*(?:</span>\s*)?</(?:a|button|Link)>",
      "Arrows after most links. Which ones really lead somewhere different?"),
-    ("three-equal", "ASK", 1, r"repeat\(\s*3\s*,\s*(?:minmax\(0,\s*)?1fr|\b(?:md|lg):grid-cols-3\b",
+    ("three-equal", "ASK", 1, r"repeat\(\s*3\s*,\s*(?:minmax\(0,\s*)?1fr|grid-template-columns\s*:\s*1fr\s+1fr\s+1fr\s*(?:[;}\"'!]|$)|\b(?:md|lg):grid-cols-3\b",
      "Three equal columns. Are there three things, and are they equal?"),
     ("social-proof", "ASK", 1,
      r"(?:trusted|loved|used) by (?:over |more than )?(?:<[^>]+>)?[\d,.]+\s*(?:k|m|million|thousand)?\+?",
@@ -75,15 +76,48 @@ RULES = [
 COMPILED = [(i, lv, n, re.compile(p, re.I | re.S), m) for i, lv, n, p, m in RULES]
 
 
+NUMBER = r"(-?\d{0,4}(?:\.\d{1,9})?)"
+COLOUR = re.compile(rf"\b(rgb|hsl|oklch)a?\(\s*{NUMBER}(%?)[\s,]+{NUMBER}(%?)(?:deg)?[\s,]+{NUMBER}(%?)(?:deg)?\s*\)", re.I)
+
+
+def to_hex(match):
+    """Turn one opaque rgb(), hsl() or oklch() into #rrggbb, or leave it alone if it isn't valid."""
+    kind = match.group(1).lower()
+    try:
+        a, b, c = (float(match.group(i)) for i in (2, 4, 6))
+    except ValueError:
+        return match.group()
+    per_a, per_b = match.group(3), match.group(5)
+    if kind == "rgb":
+        if per_a or not all(0 <= v <= 255 for v in (a, b, c)):
+            return match.group()
+        channels = [v / 255 for v in (a, b, c)]
+    elif kind == "hsl":
+        channels = colorsys.hls_to_rgb(a / 360 % 1, min(max(c / 100, 0), 1), min(max(b / 100, 0), 1))
+    else:
+        light, chroma = a / 100 if per_a else a, b * .004 if per_b else b
+        x, y = chroma * math.cos(math.radians(c)), chroma * math.sin(math.radians(c))
+        l = (light + .3963377774 * x + .2158037573 * y) ** 3
+        m = (light - .1055613458 * x - .0638541728 * y) ** 3
+        s = (light - .0894841775 * x - 1.2914855480 * y) ** 3
+        linear = (4.0767416621 * l - 3.3077115913 * m + .2309699292 * s,
+                  -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s,
+                  -.0041960863 * l - .7034186147 * m + 1.7076147010 * s)
+        channels = [12.92 * v if v <= .0031308 else 1.055 * v ** (1 / 2.4) - .055 for v in (min(max(v, 0), 1) for v in linear)]
+    return "#" + "".join(f"{round(v * 255):02x}" for v in channels)
+
+
+def is_indigo(colour):
+    hue, light, strength = hls(colour)
+    return .63 <= hue <= .8 and .38 <= light <= .78 and strength >= .35
+
+
 def luminance(colour):
-    rgb = re.fullmatch(r"rgb\(\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})\s*\)", colour.strip(), re.I)
-    if rgb and all(int(c) <= 255 for c in rgb.groups()):
-        colour = "#" + "".join(f"{int(c):02x}" for c in rgb.groups())
-    value = colour.strip().lstrip("#")
+    value = COLOUR.sub(to_hex, colour).strip().lstrip("#")
     if len(value) == 3:
         value = "".join(c * 2 for c in value)
     if not re.fullmatch(r"[0-9a-fA-F]{6}", value):
-        raise ValueError(f"expected a colour like #1a2b3c or rgb(26,43,60), got {colour!r}")
+        raise ValueError(f"expected a colour like #1a2b3c, rgb(), hsl() or oklch(), got {colour!r}")
     channels = [int(value[i:i + 2], 16) / 255 for i in (0, 2, 4)]
     linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
     return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
@@ -175,7 +209,7 @@ def low_contrast(source):
 
 def check_text(text, name="<text>"):
     ignored = {r for group in re.findall(r"ui-check-ignore:\s*([\w ,-]+)", text) for r in re.findall(r"\w[\w-]*\w", group)}
-    source = blank_comments(text, name)
+    source = COLOUR.sub(to_hex, blank_comments(text, name))
     is_page = Path(name).suffix.lower() not in COMPONENTS
     found = []
 
@@ -198,9 +232,12 @@ def check_text(text, name="<text>"):
         elif rule == "click-on-div":
             hits = [h for h in hits if re.search(r"\bon:?click\b|@click\b", h.group(), re.I) and not only_stops_bubbling(h.group())
                     and not ("role=" in h.group() and re.search("tabindex", h.group(), re.I))]
-        elif rule == "indigo-gradient" and not hits:
-            names = re.findall(r"(--[\w-]+)\s*:\s*#(?:6366f1|8b5cf6|7c3aed|a855f7|667eea|764ba2|4f46e5)\b", source, re.I)
-            hits = [h for h in re.finditer(r"gradient\([^;{}]{0,300}", source) if any(f"var({n})" in h.group() for n in names)]
+        elif rule == "indigo-gradient" and hits:
+            named = re.findall(r"(--[\w-]+)\s*:\s*(#[0-9a-f]{6}|#[0-9a-f]{3})\b", source, re.I)
+            indigo = {n for n, colour in named if is_indigo(colour)}
+            hits = [h for h in hits if not h.group().lower().startswith("gradient")
+                    or any(map(is_indigo, re.findall(r"#[0-9a-f]{6}\b|#[0-9a-f]{3}\b", h.group(), re.I)))
+                    or indigo & set(re.findall(r"var\(\s*(--[\w-]+)", h.group()))]
         elif rule == "one-system-font":
             loaded = " ".join(re.findall(r"@font-face\s*\{[^{}]{0,2000}|(?:fonts\.googleapis|typekit|fonts\.bunny)[^\"'\s]{0,1000}", source, re.I)).lower().replace("+", " ")
             hits = [h for h in hits if h.group(1).lower() not in loaded]
