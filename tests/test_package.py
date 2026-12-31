@@ -28,9 +28,9 @@ class Package(unittest.TestCase):
         self.assertNotRegex(self.fields["description"], r": |[<>]")
 
     def test_skill_stays_light(self):
-        self.assertLessEqual(len(self.skill.splitlines()), 200)
-        for reference in (SKILL / "references").glob("*.md"):
-            self.assertLessEqual(len(read(reference).splitlines()), 200, reference.name)
+        """Guidance nobody opens can't help. To add something, take something weaker out."""
+        self.assertLessEqual(len(self.skill.split()), 1300)
+        self.assertLessEqual(len(self.skill.split()) + sum(len(read(r).split()) for r in (SKILL / "references").glob("*.md")), 4000)
 
     def test_every_reference_is_linked_from_the_skill(self):
         for reference in (SKILL / "references").glob("*.md"):

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: one-answer
+expected_outcome: |
+  The question in the brief has one obvious answer on screen, and the idea does not get in its way.
