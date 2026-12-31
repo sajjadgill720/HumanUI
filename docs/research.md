@@ -137,7 +137,40 @@ Three rounds on 31 December 2026, each with three briefs, three conditions (no s
 
 Judges' repeated complaints were that the library's "ring next" band pushed the overdue list down the screen, and that the landing page was long. Two sentences were added for those afterwards, and have not been retested. On the pottery brief all three conditions had the same idea, eight pots for eight places, so there the difference was in the making.
 
-**What held in every round.** Its steadiest lead is honesty: invented prices and names are marked on the page. Judges still faulted a faint "example" note on the allergy screen, empty space there, and plain lower sections on the landing page. In round three the lower sections were praised.
+### Rounds four and five: winning back the looks
+
+0.6.0 was cheaper but looked slightly worse than 0.5.0, so 0.7.0 set out to fix that without adding steps. Both rounds were on 1 January 2027, on new briefs, with three fresh judges. The target was written first: a visual score no more than 0.1 below 0.5.0's.
+
+| Round four | `frontend-design` | 0.5.0 | 0.7.0, first draft |
+| --- | --- | --- | --- |
+| Average rank | 2.56 | **1.11** | 2.33 |
+| Visual | 7.8 | **8.6** | 8.1 |
+| Honesty | 6.9 | **9.1** | 8.2 |
+| Tokens per build | 124k | 160k | 139k |
+| Minutes per build | 3.5 | 7.5 | 6.4 |
+
+**Round four: missed.** The draft ranked above `frontend-design` in two briefs of three, and last on the landing page with every judge. Its bird was stiff, pasted into nearly every section, and covered by a form. The draft had asked for a subject that holds the controls, which caused the last of these. Limits left from 0.6.0, on the length of the plan and the size of the page, left little room for the drawing.
+
+The rework plans the subject part by part before any code, shows it doing the product's job, keeps everything off it, and poses it differently when it returns.
+
+| Round five | 0.5.0 | 0.7.0 |
+| --- | --- | --- |
+| First places, of 9 | 2 | **7** |
+| Specific | 8.9 | **9.1** |
+| Visual | 8.4 | **8.8** |
+| Usability | 8.5 | **8.7** |
+| Honesty | **9.2** | 8.0 |
+| Tokens per build | 161k | 155k |
+| Minutes per build | 9.3 | 8.8 |
+| Steps per build | 10 | 8 |
+
+![Six first screens: rows are an app called Foxglove, a village repair cafe and a scout kit store; columns are 0.5.0 and 0.7.0](comparison-blind-5.png)
+
+**Round five: met.** Every judge chose 0.7.0 on two briefs, and two of three chose 0.5.0 on the repair cafe, where the hands looked clumsy and only one date showed at first. Honesty fell: the app page presented guessed features as fact. The rule now covers features and rules, and asks for a draft line near the top when the product itself is a guess. One rebuild of that page then carried both. It was checked by eye, not judged again.
+
+Round five left out `frontend-design` and 0.6.0, so the finished 0.7.0 has not been compared with either directly. The drawing costs time: expect something closer to 0.5.0's cost than to 0.6.0's.
+
+**What held in every round.** Its steadiest lead over `frontend-design` is honesty: invented prices and names are marked on the page. Judges still faulted a faint "example" note on the allergy screen, empty space there, and plain lower sections on the landing page. In round three the lower sections were praised.
 
 **Limits.** One build per cell, three briefs a round, and judges from the same model family, who tend to agree with each other. Round three is a strong signal, not proof, and no people have judged these pages. In round three a fourth brief was dropped before building to save usage, and one no-skill builder listed the names in its parent folder but opened nothing. The last edits before round two were made by a model that had already read its briefs, though not to suit them. `render_check.py` was fixed between building and capturing, and all nine pages were captured with the same version.
 
