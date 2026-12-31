@@ -60,6 +60,24 @@ const c = document.querySelector('canvas').getContext('2d'); let n = 0;
 </script>""")
         self.assertTrue(self.check(moving)[1]["screenshot"])
 
+    def test_click_adds_a_view_and_tablet_is_only_measured(self):
+        page = GOOD.replace('aria-label="Close"', 'id="go" onclick="document.title=\'x\';document.getElementById(\'more\').hidden=false" aria-label="Close"').replace("<h1>", '<button id="more" hidden onclick="document.body.style.background=\'red\'">More</button><h1>')
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "p.html"
+            file.write_text(page, encoding="utf-8")
+            sizes = []
+            for extra in ([], ["--click", "#go", "--click", "#more"]):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    self.assertEqual(render_check.main([str(file), "--json", "--widths", "360,768", "--out", folder, *extra]), 0)
+                phone, tablet = json.loads(out.getvalue())
+                self.assertIsNone(tablet["screenshot"])
+                sizes.append(Path(phone["screenshot"]).read_bytes()[16:24])
+            self.assertNotEqual(*sizes)
+            with contextlib.redirect_stderr(io.StringIO()) as problem:
+                self.assertEqual(render_check.main([str(file), "--widths", "360", "--out", folder, "--click", "#nope"]), 2)
+            self.assertIn("#nope", problem.getvalue())
+
     def test_dead_areas_are_questioned_and_hidden_boxes_put_back(self):
         block = '<div style="height:900px;overflow:hidden;position:relative">%s<p style="margin:0">Top</p><p style="position:absolute;top:1200px">Hidden</p></div>'
         found = lambda inside: {f["rule"] for f in self.check(HEAD + "</style></head><body><h1>T</h1>" + block % inside + "</body></html>", "--widths", "1280")[1]["findings"]}

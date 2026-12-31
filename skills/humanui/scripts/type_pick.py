@@ -145,7 +145,7 @@ def main(argv=None):
     if used:
         print("Skipped, already in use here: " + ", ".join(sorted(used)) + "\n")
     for number, (head, body) in enumerate(pairs, 1):
-        print(f"{number}. {head['name']}  ({head['voice']}: {VOICES[head['voice']]})")
+        print(f"{number}. {head['name']}  ({head['voice']}, {head['kind'].lower()})")
         print(f"   reading  {'the same family' if body is head else body['name'] if body else 'a system stack'}")
         if heaviest(head) < 600:
             print("   note     one weight only: set font-weight: 400, or the browser smears a fake bold")
