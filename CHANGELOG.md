@@ -2,6 +2,14 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.6.0
+
+- Faster and cheaper builds: four working steps instead of about ten, with the plan and the page size kept in check.
+- `type_pick.py` no longer needs a picture before choosing. Candidates are judged in the page itself.
+- `render_check.py` saves two reduced pictures instead of three full-size ones, and measures the tablet width without picturing it. `--full` brings back the old behaviour.
+- `render_check.py --click "<selector>"` also shows the page after its main control is used, so builds don't write their own scripts for it. Repeat it for several steps.
+- Measured on three briefs against 0.5.0: 16% fewer tokens in all (about a third fewer beyond the fixed start-up) and 23% less time. Blind judges still ranked it above `frontend-design` in 8 of 9 comparisons, and slightly below 0.5.0. See `docs/research.md`.
+
 ## 0.5.0
 
 - About a third of the size: 3,400 words instead of 9,900, in five files instead of ten. A new landing page needs about 2,000 of them. Test builds never opened some of the old guides.

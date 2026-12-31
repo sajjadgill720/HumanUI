@@ -141,6 +141,31 @@ Judges' repeated complaints were that the library's "ring next" band pushed the 
 
 **Limits.** One build per cell, three briefs a round, and judges from the same model family, who tend to agree with each other. Round three is a strong signal, not proof, and no people have judged these pages. In round three a fourth brief was dropped before building to save usage, and one no-skill builder listed the names in its parent folder but opened nothing. The last edits before round two were made by a model that had already read its briefs, though not to suit them. `render_check.py` was fixed between building and capturing, and all nine pages were captured with the same version.
 
+## Cutting the cost
+
+Build logs from round three showed where 0.5.0's extra cost came from. It wasn't the length of the skill: loading it costs about the same as `frontend-design`. It was eleven working steps against five or six, each rereading everything before it, more writing, and large screenshots. Version 0.6.0 removes steps, shrinks the pictures and limits the plan and the page. The same three briefs were built again, once each:
+
+| Average per build | `frontend-design` | 0.5.0 | 0.6.0 |
+| --- | --- | --- | --- |
+| Tokens in all | 114k | 148k | **124k** |
+| Tokens beyond the fixed 74k start-up | 40k | 74k | **51k** |
+| Tokens written | 17.7k | 31.8k | **24.3k** |
+| Steps | 6 | 11 | **8** |
+| Minutes | 2.9 | 5.7 | **4.4** |
+
+Three new blind judges then compared all nine pages under new names. The rule, set beforehand: 0.6.0 must still beat `frontend-design` in two briefs of three, with a visual score within 0.5 of 0.5.0.
+
+| | `frontend-design` | 0.5.0 | 0.6.0 |
+| --- | --- | --- | --- |
+| Average rank | 2.89 | **1.44** | 1.67 |
+| First places, of 9 | 0 | **5** | 4 |
+| Specific | 8.2 | **9.0** | **9.0** |
+| Visual | 7.6 | **8.6** | 8.1 |
+| Usability | 8.0 | 8.2 | **8.4** |
+| Honesty | 6.2 | 8.4 | **9.0** |
+
+It passed, narrowly on visuals: a little drawing quality was traded for the saving. It won the library screen with every judge and lost the landing page to 0.5.0 with every judge, for a crowded picture. Judges also disliked guesses marked with dashed underlines. Rules for both, and for clicking several controls in one check, were added afterwards and have not been retested. These briefs were not new, so this tests for lost quality and isn't a fresh win.
+
 ## The evaluation cases that had never been run
 
 `claude plugin eval` refuses to give a case a shell on Windows, so four cases were built by separate agents (Claude Sonnet 5.6, one run each, no baseline) on 31 December 2026 and graded by the model that maintains the skill, which is not independent.

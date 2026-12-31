@@ -6,7 +6,7 @@ license: MIT
 
 # HumanUI
 
-Styling with no reason behind it falls back on the average of everything. So work out what people need here and what is particular about this idea, and make every visible choice follow from that. **The task comes first, and the idea shapes how it's done.** There is no house style, and no favourite font or palette is named, because it would become the next default.
+Work out what people need here and what is particular about this idea, and make every visible choice follow from that. **The task comes first, and the idea shapes how it's done.** There is no house style, and no favourite font or palette, because it would become the next default.
 
 The user's own words outrank everything here. So does an existing brand or design system.
 
@@ -18,23 +18,25 @@ The user's own words outrank everything here. So does an existing brand or desig
 | SwiftUI or Flutter | Read [references/native.md](references/native.md) first. Use the system font and skip the type step. |
 | A new page or product | Everything below. |
 
+**Work in few steps.** Every extra step rereads everything before it. Four are enough: think and gather; write the whole page and render it in one command; look and fix in one edit; a last look. Send independent calls in one message.
+
 ## 1. Think
 
 **Asks.** List every question the screen must answer and job it must do, in the brief's words, plus what such a page always owes people (a shop: what is it, what does it cost, how do I buy). Mark the one or two that matter most.
 
 **Idea.** The *knack*: the twist that makes this idea this one. The *moment*: who, where, in what mood, how often. The *stakes*: what a mistake costs. The *world*: real objects, words and places around it. A thin brief needs a more specific reading, not a safer one: use every part of the name, pick the likeliest meaning and say so. Ask only if two readings lead to different products.
 
-**Three directions**, a line each, that differ in what fills the first view and what people do there, not in colour. Keep the one that passes:
+**Three directions**, one short line each, that differ in what fills the first view and what people do there, not in colour. Keep the one that passes:
 
 1. **Answer test.** Each important ask has one clear answer in the first view. Several equal candidates for one answer is a fail.
 2. **Swap test.** With another product's name on it, it would stop making sense.
 3. **Costume test.** Things from its world do a job as control, content or feedback. They aren't dressing on the usual page.
 
-**Signature.** The one thing people will remember. It carries an ask or stays out of the way, needs no decoding, and never replaces the thing being sold. In a tool used all day, keep it small.
+**Signature.** The one thing people will remember. It carries an ask or stays out of the way, and needs no decoding. In a tool used all day, keep it small.
 
 ## 2. Commit
 
-Show this, then carry on building:
+In one message, deal the type and open the guide you need: [references/look.md](references/look.md) for a page that has to win people over, [references/use.md](references/use.md) for forms, shops, dashboards or states. Then settle this in about 100 words and go straight on to the page:
 
 ```
 Idea:       <thing + knack, and for whom>
@@ -44,45 +46,44 @@ Look:       <first view, faces, named colours, each because...>
 Rejected:   <the other two, and what each got wrong>
 ```
 
-**Type.** Don't pick from memory: that face is in every other project. Unless the brand has one, decide how the words should sound and deal some candidates:
+**Type.** A face picked from memory is in every other project. Unless the brand has one, decide how the words should sound and deal some:
 
 ```
-python <skill-folder>/scripts/type_pick.py "<name>" --idea "<the knack>" --voice <one> --voice <another> --used-in . --specimen type.html --text "<the real headline>"
+python <skill-folder>/scripts/type_pick.py "<name>" --idea "<the knack>" --voice <one> --voice <another> --used-in .
 ```
 
-`--voices` describes all eleven. `guide` is the plain one: include it for tools, shops and anything read in a hurry. Look at the specimen, choose what reads easily and sounds right, and deal again if nothing does. Offline files need an embedded font or a system stack.
+The voices: `guide` plain and current, `neighbour` friendly plain speech, `host` warm and rounded, `witness` calm serious serif, `scribe` careful pen, `press` old inky type, `clerk` typewriter, `maker` wood type and slabs, `signwriter` brush and shopfront, `note` handwriting, `playground` marker and chalk. Include `guide` for tools, shops and anything read in a hurry. Take the one that suits the headline, and judge it in the rendered page. Only when the lettering is the design, add `--specimen type.html` and look first. Offline files need an embedded font or a system stack.
 
 ## 3. Build
-
-For a page that has to win people over, read [references/look.md](references/look.md). For forms, shops, dashboards or states, see [references/use.md](references/use.md).
 
 **Make it worth looking at.** Pages usually fail here by being correct and plain:
 
 - **One idea, everywhere.** Headline, picture, type and demo all say the same thing. Someone who only looked, and didn't read, would get it.
-- **Something is really drawn.** A subject with a clear outline, overlap, depth and small true details, big enough to matter. Three circles and a gradient isn't a picture.
+- **Something is really drawn.** A subject with a clear outline, overlap, depth and small true details, big enough to matter. Give it room: nothing cuts across its face.
 - **Use the whole view.** Let the subject reach an edge or sit behind the words, without crossing them. In a tool, let the content grow to fill the screen. No dead slabs.
-- **The bottom is as good as the top.** Each section gets a composition of its own from the same world: the signature continued, a detail up close, a real result. If it has nothing to show or repeats a point, cut it. A page can be rich and still too long.
+- **The bottom is as good as the top.** Each section gets a composition of its own from the same world: the signature continued, a detail up close, a real result. If it has nothing to show or repeats a point, cut it. Four or five sections usually say it all.
+- **Lean source.** Draw a shape once and repeat it with `<use>` or a loop. Share classes, skip comments. Most pages fit in 25KB, and effort goes on the main picture.
 - **Strong differences.** One size, one weight and one colour clearly in charge, and the rest quiet.
 
 **The floor, always:**
 
 - One obvious main action. Conventions people know stay where they expect them.
-- Real, specific words. Never invent reviews, user counts, stock levels or logos. Mark examples and assumptions **on the page**, as loudly as it would hurt to believe them: a grey note is too quiet for allergies, medicine or money.
+- Real, specific words. Never invent reviews, user counts, stock levels or logos. Mark examples and assumptions **on the page**, as loudly as it would hurt to believe them: a grey note is too quiet for allergies, medicine or money. Use a small label, since an underline reads as a link, and keep notes for the owner out of the customer's copy.
 - No fake urgency, hidden costs or shaming. Build the honest version and say so.
 - Empty, loading, error, long-text and success states wherever they can happen.
 - Contrast 4.5:1 for text, 3:1 for large text and control edges. Never colour alone. Visible labels and focus, full keyboard use, targets around 44px, reduced motion respected, nothing sideways from 360px up.
 
 ## 4. Look, fix, look again
 
-`python <skill-folder>/scripts/render_check.py page.html` saves screenshots at 360, 768 and 1280px and measures defects. It takes a localhost address too. If you can't render, say so.
+`python <skill-folder>/scripts/render_check.py page.html --click "<main control>"` measures defects at 360, 768 and 1280px and saves a phone and a desktop picture, each ending with the page after that click (repeat `--click` for more steps). It takes a localhost address too. `--full` gives larger pictures if something is unclear. If you can't render, say so.
 
-Open every screenshot as a stranger with a job:
+Open both pictures in one message, as a stranger with a job:
 
 1. **Answers.** On the first phone screen, is each important one there without scrolling? Is anything louder than it?
 2. **Looks.** What would someone point at? Then the lower half: would you be proud to show it on its own?
 3. **Faults.** Collisions, clipped type, empty areas, labels over lines, odd stacking.
-4. **Use** the main control once and look at what it left behind.
+4. **After the click**, is it clear what happened?
 
-Fix it all in one pass and render again. `FIX` lines are defects, `ASK` lines are questions. Two rounds is normal; a third is only for a defect. `scripts/ui_check.py <files>` checks source for states you didn't render.
+Fix it all in one edit and render again in the same command. `FIX` lines are defects, `ASK` lines are questions. Look once more only at the width you changed most, then stop: a third round is only for a defect. In a larger project, `scripts/ui_check.py <files>` checks source for states you didn't render.
 
 Finish with a few lines: what the idea led to, what you assumed, what you didn't check.
