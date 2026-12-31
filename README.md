@@ -25,7 +25,7 @@ A vague prompt gets a more specific design, not a safer one. Claude states what 
 **As a Claude Code plugin:**
 
 ```
-/plugin marketplace add sajjadgill720/HumanUI
+/plugin marketplace add sajjadgill720/Nolookalike
 /plugin install nolookalike@nolookalike
 ```
 
@@ -34,7 +34,7 @@ A vague prompt gets a more specific design, not a safer one. Claude states what 
 - `~/.claude/skills/` to use it everywhere, or
 - `.claude/skills/` inside one project to share it with your team.
 
-**In the Claude website and apps.** Download [nolookalike.skill](https://github.com/sajjadgill720/HumanUI/raw/main/nolookalike.skill) and upload it where you manage skills.
+**In the Claude website and apps.** Download [nolookalike.skill](https://github.com/sajjadgill720/Nolookalike/raw/main/nolookalike.skill) and upload it where you manage skills.
 
 ## Use
 

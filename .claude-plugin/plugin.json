@@ -2,8 +2,8 @@
   "name": "nolookalike",
   "version": "0.8.0",
   "description": "Interfaces whose look and behaviour come from the idea behind the product instead of a default template.",
-  "homepage": "https://github.com/sajjadgill720/HumanUI",
-  "repository": "https://github.com/sajjadgill720/HumanUI",
+  "homepage": "https://github.com/sajjadgill720/Nolookalike",
+  "repository": "https://github.com/sajjadgill720/Nolookalike",
   "author": { "name": "Nolookalike contributors" },
   "license": "MIT",
   "keywords": ["design", "ui", "ux", "frontend", "accessibility", "usability"]
