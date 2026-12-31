@@ -1,4 +1,4 @@
-/* HumanUI page check: measures the page the browser really drew.
+/* Nolookalike page check: measures the page the browser really drew.
  *
  * Paste it into a console, run it with a browser tool, or let render_check.py run it.
  * Returns [{level, rule, count, message, where}]. It scrolls while measuring, then goes back.

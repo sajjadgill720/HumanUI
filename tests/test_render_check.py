@@ -11,7 +11,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "skills" / "humanui" / "scripts"))
+sys.path.insert(0, str(ROOT / "skills" / "nolookalike" / "scripts"))
 import render_check  # noqa: E402
 
 HEAD = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>T</title><style>body{margin:0;font:16px/1.5 sans-serif}'

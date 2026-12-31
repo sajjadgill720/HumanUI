@@ -1,14 +1,14 @@
-"""Rebuild humanui.skill, the file people upload to the Claude apps.
+"""Rebuild nolookalike.skill, the file people upload to the Claude apps.
 
-Run it after changing anything in skills/humanui. The evaluation cases are left
+Run it after changing anything in skills/nolookalike. The evaluation cases are left
 out because using the skill doesn't need them.
 """
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / "skills" / "humanui"
-PACKAGE = ROOT / "humanui.skill"
+SKILL = ROOT / "skills" / "nolookalike"
+PACKAGE = ROOT / "nolookalike.skill"
 
 
 def contents():

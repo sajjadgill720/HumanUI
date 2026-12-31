@@ -1,10 +1,10 @@
 ---
-name: humanui
+name: nolookalike
 description: Designs and builds interfaces whose look and behaviour come from the idea behind the product instead of a template. Use for any UI, UX or frontend work, such as landing pages, app screens, dashboards, forms, shops, components, redesigns and design systems, in HTML, CSS, React, Vue, Svelte, Tailwind, SwiftUI or Flutter. Use it whenever someone wants to build, style, critique or fix something people will look at or click, or says a design looks generic, cluttered or AI-generated. Not for backend-only work, or for copy, charts or slides with no interface around them.
 license: MIT
 ---
 
-# HumanUI
+# Nolookalike
 
 Work out what people need here and what is particular about this idea, and make every visible choice follow from that. **The task comes first, and the idea shapes how it's done.** There is no house style, and no favourite font or palette, because it would become the next default.
 

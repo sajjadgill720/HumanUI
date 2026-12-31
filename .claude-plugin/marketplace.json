@@ -1,10 +1,10 @@
 {
-  "name": "humanui",
+  "name": "nolookalike",
   "description": "Idea-led UI and UX design for Claude.",
-  "owner": { "name": "HumanUI contributors" },
+  "owner": { "name": "Nolookalike contributors" },
   "plugins": [
     {
-      "name": "humanui",
+      "name": "nolookalike",
       "source": "./",
       "description": "Interfaces whose look and behaviour come from the idea behind the product instead of a default template."
     }

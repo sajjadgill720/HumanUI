@@ -35,7 +35,7 @@ from urllib.parse import parse_qs, quote, urlsplit
 HEIGHTS = {"phone": 740, "tablet": 1024, "desktop": 800}
 MOST_VIEWS = 8
 LOCAL = {"localhost", "127.0.0.1", "::1"}
-PREFIX = "/__humanui/"
+PREFIX = "/__nolookalike/"
 
 # The page sits in a frame of the exact width, because browser windows refuse to be as narrow as a phone.
 MEASURE = """<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}iframe{border:0;display:block}</style>
@@ -50,7 +50,7 @@ f.onload = () => setTimeout(async () => {
     const code = await (await fetch('%(prefix)scheck.js')).text(), click = %(click)s;
     out = { missing: click.slice(0, 1).find(step => !w.document.querySelector(step)), findings: w.eval(code), height: w.document.documentElement.scrollHeight };
   } catch (error) { out = { error: String(error) }; }
-  document.getElementById('result').textContent = 'HUMANUI' + JSON.stringify(out) + 'END';
+  document.getElementById('result').textContent = 'NOLOOKALIKE' + JSON.stringify(out) + 'END';
 }, 1500);
 </script>"""
 
@@ -153,7 +153,7 @@ def check_width(browser, base, src, width, out, stem, click=None, full=False):
     height = HEIGHTS["phone" if width < 600 else "tablet" if width < 1000 else "desktop"]
     query = f"src={quote(src, safe='')}&width={width}&height={height}&click={quote(json.dumps(click or []), safe='')}"
     dumped = run_browser(browser, f"{base}{PREFIX}measure?{query}", (max(width, 800), height), "--dump-dom")
-    match = re.search(r"HUMANUI(.*?)END</pre>", dumped, re.S)
+    match = re.search(r"NOLOOKALIKE(.*?)END</pre>", dumped, re.S)
     if not match:
         raise RuntimeError(f"no result at {width}px: the page may not have finished loading")
     result = json.loads(html.unescape(match.group(1)))

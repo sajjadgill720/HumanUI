@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.8.0
+
+- Renamed from HumanUI to Nolookalike, because other design skills already use the old name. How it works hasn't changed.
+- If you installed it as HumanUI, remove that copy first, or Claude will see both. For the plugin: `/plugin uninstall humanui@humanui`, `/plugin marketplace remove humanui`, then follow the install steps in the README. If you copied the folder, delete `skills/humanui`.
+
 ## 0.7.0
 
 - Better pictures in the same four steps. The main subject is planned part by part before any code, shown doing the product's job, never covered, and posed differently each time it returns. The single fixing step also makes the one change that lifts the page most.

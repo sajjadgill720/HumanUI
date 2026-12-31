@@ -6,4 +6,4 @@ ui-shots/
 evals/results/
 skills/*/evals/results/
 *.skill
-!/humanui.skill
+!/nolookalike.skill

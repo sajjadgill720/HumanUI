@@ -99,15 +99,17 @@ Headline faces: Holtwood One SC, Trocchi, Cutive. Three of three differ, no fami
 
 ## Blind comparisons with another skill
 
-Three rounds on 31 December 2026, each with three briefs, three conditions (no skill, Anthropic's `frontend-design`, HumanUI) and one build per cell, all by Claude Opus 5.6. Three fresh judges, also Claude, saw unlabelled screenshots and source in different orders. The rule was written before each round: HumanUI beats `frontend-design` only if most judges rank it higher in at least two of three briefs.
+The skill was called HumanUI during these rounds.
 
-| Average rank (1 is best) | No skill | `frontend-design` | HumanUI |
+Three rounds on 31 December 2026, each with three briefs, three conditions (no skill, Anthropic's `frontend-design`, Nolookalike) and one build per cell, all by Claude Opus 5.6. Three fresh judges, also Claude, saw unlabelled screenshots and source in different orders. The rule was written before each round: Nolookalike beats `frontend-design` only if most judges rank it higher in at least two of three briefs.
+
+| Average rank (1 is best) | No skill | `frontend-design` | Nolookalike |
 | --- | --- | --- | --- |
 | Round one, 0.3.0 | 1.89 | **1.78** | 2.33 |
 | Round two, 0.4.0, new briefs | 2.11 | **1.89** | 2.00 |
 | Round three, 0.5.0, new briefs | 2.56 | 2.33 | **1.11** |
 
-| Round three | No skill | `frontend-design` | HumanUI |
+| Round three | No skill | `frontend-design` | Nolookalike |
 | --- | --- | --- | --- |
 | First places, of 9 | 1 | 0 | **8** |
 | Specific | 8.1 | 8.3 | **9.1** |
@@ -117,9 +119,9 @@ Three rounds on 31 December 2026, each with three briefs, three conditions (no s
 | Tokens per build | 116k | 113k | 147k |
 | Minutes per build | 3.3 | 2.9 | 5.7 |
 
-![Nine first screens: rows are an app called Copperline, a library volunteer desk and pottery classes; columns are no skill, frontend-design and HumanUI](comparison-blind-3.png)
+![Nine first screens: rows are an app called Copperline, a library volunteer desk and pottery classes; columns are no skill, frontend-design and Nolookalike](comparison-blind-3.png)
 
-| Round two | No skill | `frontend-design` | HumanUI |
+| Round two | No skill | `frontend-design` | Nolookalike |
 | --- | --- | --- | --- |
 | First places, of 9 | 3 | 3 | 3 |
 | Specific | 8.9 | **9.3** | 8.9 |
@@ -127,13 +129,13 @@ Three rounds on 31 December 2026, each with three briefs, three conditions (no s
 | Usability | 8.3 | 7.7 | **8.4** |
 | Honesty | 6.4 | 6.3 | **8.4** |
 
-![Nine first screens: rows are an app called Thistledown, a school kitchen and a dog grooming van; columns are no skill, frontend-design and HumanUI](comparison-blind.png)
+![Nine first screens: rows are an app called Thistledown, a school kitchen and a dog grooming van; columns are no skill, frontend-design and Nolookalike](comparison-blind.png)
 
 **Round one: lost.** It won one brief of three and no first places. Clever ideas stood in front of the task: four equal "next" patients, and a chart to read before choosing a sauce. That is what 0.4.0 changed.
 
-**Round two: a tie, not a win.** HumanUI ranked above `frontend-design` in two briefs of three, so it passed the rule, but its average rank was slightly worse. Against no skill it was ahead in only one of three. It won the booking page with every judge, came last on the kitchen screen with two of three, and was second on the landing page.
+**Round two: a tie, not a win.** Nolookalike ranked above `frontend-design` in two briefs of three, so it passed the rule, but its average rank was slightly worse. Against no skill it was ahead in only one of three. It won the booking page with every judge, came last on the kitchen screen with two of three, and was second on the landing page.
 
-**Round three: won.** The skill was cut to a third of its size and its visual advice moved to the front. Every judge ranked HumanUI above `frontend-design` in every brief, and above no skill in eight of nine rankings. The other went to the no-skill library desk, which showed more on one screen. The visual score moved from level to one point ahead. It still takes about twice as long and 30% more tokens.
+**Round three: won.** The skill was cut to a third of its size and its visual advice moved to the front. Every judge ranked Nolookalike above `frontend-design` in every brief, and above no skill in eight of nine rankings. The other went to the no-skill library desk, which showed more on one screen. The visual score moved from level to one point ahead. It still takes about twice as long and 30% more tokens.
 
 Judges' repeated complaints were that the library's "ring next" band pushed the overdue list down the screen, and that the landing page was long. Two sentences were added for those afterwards, and have not been retested. On the pottery brief all three conditions had the same idea, eight pots for eight places, so there the difference was in the making.
 

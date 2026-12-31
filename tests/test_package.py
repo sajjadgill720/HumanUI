@@ -7,7 +7,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / "skills" / "humanui"
+SKILL = ROOT / "skills" / "nolookalike"
 sys.path.insert(0, str(ROOT / "tools"))
 
 import package  # noqa: E402
@@ -51,7 +51,7 @@ class Package(unittest.TestCase):
     def test_download_matches_the_skill(self):
         with zipfile.ZipFile(package.PACKAGE) as built:
             files = {name: built.read(name) for name in built.namelist()}
-        self.assertTrue(files == package.contents(), "humanui.skill is out of date: run python tools/package.py")
+        self.assertTrue(files == package.contents(), "nolookalike.skill is out of date: run python tools/package.py")
 
     def test_skill_prescribes_no_palette(self):
         """A recommended colour becomes the next default, so skill text holds no hex values."""

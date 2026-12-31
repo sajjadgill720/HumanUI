@@ -1,4 +1,4 @@
-"""Rebuild skills/humanui/scripts/fonts.json from the families below and Google Fonts' own catalogue.
+"""Rebuild skills/nolookalike/scripts/fonts.json from the families below and Google Fonts' own catalogue.
 
     python tools/build_fonts.py
 
@@ -9,7 +9,7 @@ import json
 import urllib.request
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "skills" / "humanui" / "scripts" / "fonts.json"
+OUT = Path(__file__).resolve().parent.parent / "skills" / "nolookalike" / "scripts" / "fonts.json"
 VOICES = {
     "guide": "Hanken Grotesk|Instrument Sans|Schibsted Grotesk|Onest|Figtree|Public Sans|Red Hat Text|Libre Franklin|Albert Sans|Be Vietnam Pro|Golos Text|Commissioner|Atkinson Hyperlegible Next|Bricolage Grotesque|Familjen Grotesk|Wix Madefor Text|Radio Canada|Reddit Sans|Sofia Sans|IBM Plex Sans Arabic|Hind|Mukta",
     "scribe": "Alegreya|Vollkorn|Almendra|Kurale|Grenze|Texturina|Fondamento|Philosopher|Inknut Antiqua|Simonetta|Aref Ruqaa|Eczar|Piazzolla|El Messiri|Amiri|Gulzar",

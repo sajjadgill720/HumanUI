@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPTS = ROOT / "skills" / "humanui" / "scripts"
+SCRIPTS = ROOT / "skills" / "nolookalike" / "scripts"
 BRIEFS = {
     "lantern": "make a landing page for my app, it's called Lantern Row",
     "honey": "landing page for our honey. 40 hives on city rooftops, each jar comes from one roof and you can see which",

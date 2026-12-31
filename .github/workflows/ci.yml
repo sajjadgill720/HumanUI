@@ -18,5 +18,5 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m unittest discover tests
-      - run: python skills/humanui/scripts/ui_check.py examples
-      - run: for page in kal solar tapeball; do python skills/humanui/scripts/render_check.py examples/$page/index.html || exit 1; done
+      - run: python skills/nolookalike/scripts/ui_check.py examples
+      - run: for page in kal solar tapeball; do python skills/nolookalike/scripts/render_check.py examples/$page/index.html || exit 1; done

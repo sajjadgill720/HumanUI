@@ -16,7 +16,7 @@ import install  # noqa: E402
 class Install(unittest.TestCase):
     def test_edits_in_the_installed_copy_are_protected(self):
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
-            target = Path(folder) / "humanui"
+            target = Path(folder) / "nolookalike"
             self.assertEqual(install.main(target=target), 0)
             self.assertEqual(install.files(target), install.files(install.SKILL))
             self.assertEqual(install.main(target=target), 0)
