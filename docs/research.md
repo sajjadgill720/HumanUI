@@ -35,7 +35,7 @@ Search results depend on region and time, and no pin was tested in use. No pin i
 
 Pages viewed: Linear, Airbnb, Duolingo. CSS only: Stripe, Apple, Notion, Figma, Spotify, Nike, Vercel. "Forbes 500" was read as large, design-led companies in general; no ranking was used to choose them.
 
-The clearest finding is how little their styling agrees. Dominant radii ran from 2 to 4px (Temu, Daraz) to full pills (Apple). Most use a typeface of their own. What they share is structure, listed in [product-lessons.md](../skills/humanui/references/product-lessons.md).
+The clearest finding is how little their styling agrees. Dominant radii ran from 2 to 4px (Temu, Daraz) to full pills (Apple). Most use a typeface of their own. What they share is structure, listed in [product-lessons.md](product-lessons.md).
 
 ## First screens of large companies
 
@@ -53,7 +53,7 @@ Nine home pages were opened signed out, from Pakistan, in headless Chrome at 128
 
 An earlier draft of `impact.md` described all nine, without a record here, and said GE Aerospace showed one engine cropped by the screen edge. That isn't what the page showed on this date, and heroes change often. Claims that couldn't be seen were removed.
 
-The six visible pages take clearly different routes, which is why `impact.md` now offers several instead of one recipe.
+The six visible pages take clearly different routes, which is why the skill (now in `look.md`) offers several instead of one recipe.
 
 ## Published sources
 
@@ -93,9 +93,66 @@ A small test on 31 December 2026, with `tools/compare.py` and Claude Sonnet 5.6:
 
 Headline faces: Holtwood One SC, Trocchi, Cutive. Three of three differ, no family is shared for reading text either, and no `FIX` defects were measured. Average $0.55 and 2.7 minutes a page. All three did use a slab of some kind, so the voices chosen may still lean one way.
 
-**The pool.** 155 families that show how they were made, picked by looking at specimens of most of them. Weights and scripts come from Google Fonts' catalogue, and every link was loaded once on 31 December 2026. The voices are a judgement.
+**The pool.** 155 families in 0.3.0, and 22 plain ones added in 0.4.0. The first 155 are families that show how they were made, picked by looking at specimens of most of them. Weights and scripts come from Google Fonts' catalogue, and every link was loaded once on 31 December 2026. The voices are a judgement.
 
 **Limits.** Three briefs, one run each, one model. The first and last rounds were judged from unlabelled pictures by the model that edited the skill, which is not independent and could recognise its own habits. Treat it as a pilot. More briefs and human judges are needed.
+
+## Blind comparisons with another skill
+
+Three rounds on 31 December 2026, each with three briefs, three conditions (no skill, Anthropic's `frontend-design`, HumanUI) and one build per cell, all by Claude Opus 5.6. Three fresh judges, also Claude, saw unlabelled screenshots and source in different orders. The rule was written before each round: HumanUI beats `frontend-design` only if most judges rank it higher in at least two of three briefs.
+
+| Average rank (1 is best) | No skill | `frontend-design` | HumanUI |
+| --- | --- | --- | --- |
+| Round one, 0.3.0 | 1.89 | **1.78** | 2.33 |
+| Round two, 0.4.0, new briefs | 2.11 | **1.89** | 2.00 |
+| Round three, 0.5.0, new briefs | 2.56 | 2.33 | **1.11** |
+
+| Round three | No skill | `frontend-design` | HumanUI |
+| --- | --- | --- | --- |
+| First places, of 9 | 1 | 0 | **8** |
+| Specific | 8.1 | 8.3 | **9.1** |
+| Visual | 6.9 | 7.7 | **8.7** |
+| Usability | 7.8 | 8.1 | **8.2** |
+| Honesty | 7.0 | 6.9 | **9.0** |
+| Tokens per build | 116k | 113k | 147k |
+| Minutes per build | 3.3 | 2.9 | 5.7 |
+
+![Nine first screens: rows are an app called Copperline, a library volunteer desk and pottery classes; columns are no skill, frontend-design and HumanUI](comparison-blind-3.png)
+
+| Round two | No skill | `frontend-design` | HumanUI |
+| --- | --- | --- | --- |
+| First places, of 9 | 3 | 3 | 3 |
+| Specific | 8.9 | **9.3** | 8.9 |
+| Visual | 7.8 | **8.0** | 7.8 |
+| Usability | 8.3 | 7.7 | **8.4** |
+| Honesty | 6.4 | 6.3 | **8.4** |
+
+![Nine first screens: rows are an app called Thistledown, a school kitchen and a dog grooming van; columns are no skill, frontend-design and HumanUI](comparison-blind.png)
+
+**Round one: lost.** It won one brief of three and no first places. Clever ideas stood in front of the task: four equal "next" patients, and a chart to read before choosing a sauce. That is what 0.4.0 changed.
+
+**Round two: a tie, not a win.** HumanUI ranked above `frontend-design` in two briefs of three, so it passed the rule, but its average rank was slightly worse. Against no skill it was ahead in only one of three. It won the booking page with every judge, came last on the kitchen screen with two of three, and was second on the landing page.
+
+**Round three: won.** The skill was cut to a third of its size and its visual advice moved to the front. Every judge ranked HumanUI above `frontend-design` in every brief, and above no skill in eight of nine rankings. The other went to the no-skill library desk, which showed more on one screen. The visual score moved from level to one point ahead. It still takes about twice as long and 30% more tokens.
+
+Judges' repeated complaints were that the library's "ring next" band pushed the overdue list down the screen, and that the landing page was long. Two sentences were added for those afterwards, and have not been retested. On the pottery brief all three conditions had the same idea, eight pots for eight places, so there the difference was in the making.
+
+**What held in every round.** Its steadiest lead is honesty: invented prices and names are marked on the page. Judges still faulted a faint "example" note on the allergy screen, empty space there, and plain lower sections on the landing page. In round three the lower sections were praised.
+
+**Limits.** One build per cell, three briefs a round, and judges from the same model family, who tend to agree with each other. Round three is a strong signal, not proof, and no people have judged these pages. In round three a fourth brief was dropped before building to save usage, and one no-skill builder listed the names in its parent folder but opened nothing. The last edits before round two were made by a model that had already read its briefs, though not to suit them. `render_check.py` was fixed between building and capturing, and all nine pages were captured with the same version.
+
+## The evaluation cases that had never been run
+
+`claude plugin eval` refuses to give a case a shell on Windows, so four cases were built by separate agents (Claude Sonnet 5.6, one run each, no baseline) on 31 December 2026 and graded by the model that maintains the skill, which is not independent.
+
+| Case | Criteria met |
+| --- | --- |
+| `quiet-brief` | 4 of 4 |
+| `named-reference` | 4 of 4 |
+| `native-screen` | 5 of 5, from reading the code: nothing was compiled |
+| `one-answer` | 3 of 4: on a phone, the set-up list starts just below the first screen |
+
+The native case also spent time dealing web fonts it couldn't use, so `SKILL.md` now skips that step for native apps.
 
 ## How findings became the skill
 
@@ -103,6 +160,8 @@ Headline faces: Holtwood One SC, Trocchi, Cutive. Three of three differ, no fami
 | --- | --- |
 | Strong products share reasoning, not looks | No palettes, fonts or themes in the skill |
 | The best first screens demonstrate the idea | The "knack" question and the single signature |
+| Clever pages lost a blind test to plainer ones | The asks come first, and the signature has limits |
+| Claude copied the voices named in our own example command | No example names a voice, and a test guards it |
 | Avoiding one cliché produces the next | "Draw three, keep one", and generations of tells |
 | Large companies' first screens take different routes | Seven routes to pull, none the default |
 | Our own "make it bold" advice was turning into a look | A fourth generation of tells: the loud template |
@@ -113,4 +172,4 @@ Headline faces: Holtwood One SC, Trocchi, Cutive. Three of three differ, no fami
 | Knovera's overlaps appeared only at 1024px or after an action | Check a middle width, and look again after interacting |
 | Our Kal example passed the checker while its headline was covered, and later hid its form below a phone's first screen | Render, look, fix, and render again |
 
-Values in `craft.md` and `usability.md` without a source here (timings, line lengths, target sizes) are common professional practice or WCAG guidance, offered as starting points.
+Values in `look.md` and `use.md` without a source here (timings, line lengths, target sizes) are common professional practice or WCAG guidance, offered as starting points.

@@ -2,6 +2,32 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.5.0
+
+- About a third of the size: 3,400 words instead of 9,900, in five files instead of ten. A new landing page needs about 2,000 of them. Test builds never opened some of the old guides.
+- The visual advice now sits in `SKILL.md`: one idea carried everywhere, something really drawn, the whole view used, and a bottom half as good as the top. `look.md` explains how to draw a subject when there are no photos.
+- `render_check.py` questions large dead areas on wide screens.
+- Fixed: the page check left boxes with hidden overflow scrolled, so later measurements could be wrong.
+- Third blind round, on new briefs: first in 8 of 9 rankings. Results and limits are in `docs/research.md`.
+- `product-lessons.md` moved to `docs/`. A test keeps the skill under 4,000 words.
+
+## 0.4.0
+
+In a blind comparison, pages made with 0.3.0 ranked below both `frontend-design` and no skill at all: clever ideas were getting in the way of the task.
+
+- The brief's questions are listed first, and each direction must answer them before it is judged for originality.
+- The signature has limits: it can't hide the main action, need decoding, or replace the thing being sold.
+- `type_pick.py` has a plain voice, `guide` (22 faces), and `--idea`, so the deal no longer depends on the name alone.
+- A blind retest on new briefs came out as a rough tie with `frontend-design`. See `docs/research.md`.
+- `SKILL.md` is shorter, with fewer tests and a limit on polishing rounds.
+- New evaluation case: `one-answer`.
+- Examples no longer name a voice. Claude was copying the one in the command, which is why 0.3.0 leaned towards slabs. A test now guards this.
+- `slop.md` has a fifth generation, the clever page. `impact.md`, `reading-the-idea.md` and `slop.md` no longer tell Claude to put the idea ahead of the answer.
+- `render_check.py` no longer times out on pages that never stop animating, and one failed screenshot no longer hides the other results.
+- Native apps skip the web-font step.
+- Example data must be marked as loudly as it would hurt to believe it.
+- `ui_check.py` reads `rgb()`, `hsl()` and `oklch()` as well as hex, finds purple gradients by hue, and sees `1fr 1fr 1fr`.
+
 ## 0.3.0
 
 - 155 typefaces that show a human hand, sorted into ten voices, and `type_pick.py`, which deals three to each project by its name.

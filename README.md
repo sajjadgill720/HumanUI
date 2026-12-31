@@ -12,9 +12,9 @@ Ask a model for ten interfaces and you tend to get one interface ten times. Styl
 
 This skill has no house style. It makes Claude:
 
-1. **Read the idea**: what it is, its twist, who uses it and when, and what a mistake costs.
-2. **Turn those facts into decisions**, each with a reason that wouldn't fit another product.
-3. **Draw three different structures and keep one**, throwing out any a competitor could use unchanged.
+1. **List what people need from the screen**, then read the idea: its twist, who uses it and when, and what a mistake costs.
+2. **Draw three different structures and keep one.** It has to answer those needs clearly first, and only then be one a competitor couldn't use unchanged.
+3. **Commit out loud**: a short note with a reason for each choice, so you can correct it early.
 4. **Build to a quality floor**: accessible, responsive, every state covered, no invented reviews or fake urgency.
 5. **Look at the result in a real browser**, fix what's wrong, and look again.
 
@@ -52,10 +52,11 @@ If you also use another design skill, such as Anthropic's `frontend-design`, bot
 
 ## Typefaces with a human hand
 
-Pens, brushes, ink and wood type, in ten voices from *scribe* to *playground*. The project's name decides which are dealt, so your next project doesn't look like your last one:
+Pens, brushes, ink and wood type, in voices from *scribe* to *playground*, plus *guide*, a plain one for tools and shops. The project's name and idea decide which are dealt, so your next project doesn't look like your last one:
 
 ```
-python skills/humanui/scripts/type_pick.py "Rooftop Honey" --voice host --voice maker --specimen type.html
+python skills/humanui/scripts/type_pick.py --voices
+python skills/humanui/scripts/type_pick.py "<name>" --idea "<what is particular about it>" --voice <one> --voice <another> --specimen type.html
 ```
 
 All are free on Google Fonts. Pages that use them load from Google unless you ask for the fonts to be embedded.
@@ -90,17 +91,12 @@ Neither can judge hierarchy or a dull idea, and text on pictures has to be check
 skills/humanui/
   SKILL.md                    the process; loaded when the skill is used
   references/                 loaded only when needed
-    reading-the-idea.md       from brief to decisions, with worked examples
-    craft.md                  type, colour, layout, motion, imagery
-    usability.md              navigation, forms, states, commerce, tools, wording
-    impact.md                 seven ways to make a page people stop for
+    look.md                   what fills the view, drawing without photos, colour, type, generic tells
+    use.md                    forms, states, buying, tools, phones, wording, accessibility
     using-a-reference.md      learning from a site the user names
     native.md                 SwiftUI and Flutter
-    type.md                   faces with a human hand, chosen by voice
-    slop.md                   generic tells and what to ask instead
-    product-lessons.md        what known products solve, and how
   scripts/render_check.py     screenshots and measurements in a real browser
-  scripts/type_pick.py        deals typefaces from a pool of 155
+  scripts/type_pick.py        deals typefaces from a pool of 177
   scripts/page_check.js       the measurements, for any browser
   scripts/ui_check.py         the source checker
   evals/                      test prompts with pass criteria
@@ -114,8 +110,9 @@ tools/                        package, install, and compare with and without the
 
 ## Limits
 
-- The examples were built and reviewed by the same model that wrote the skill. That shows the process works, but it isn't independent proof. The evaluation cases exist so you can test it: with a recent Claude Code, run `claude plugin eval . --allow-tools Write,Edit,Bash` inside `skills/humanui`. These are billed model runs.
+- The examples were built and reviewed by the same model that wrote the skill. That shows the process works, but it isn't independent proof. The evaluation cases exist so you can test it: with a recent Claude Code, run `claude plugin eval . --allow-tools Write,Edit,Bash` inside `skills/humanui`. These are billed model runs, and need macOS or Linux: on Windows the runner (checked in 2.1.358) refuses to give a case a shell.
 - In a [small test](docs/research.md#does-it-make-a-difference) of three briefs, pages built with the skill were more specific and more usable, and took about twice as long. Typefaces repeated until version 0.3.0 began dealing them from a pool; in a rerun all three differed.
+- In [three blind rounds](docs/research.md#blind-comparisons-with-another-skill) against no skill and Anthropic's `frontend-design`, version 0.3.0 came last, 0.4.0 roughly tied, and 0.5.0 came first in 8 of 9 rankings. Each round was three briefs, one build each, with AI judges, so it's a good sign and not proof. Builds take about twice as long and 30% more tokens.
 - Taste still matters. Treat the result as a strong first draft from a thoughtful designer.
 - It doesn't replace testing with real users or a full accessibility audit.
 
