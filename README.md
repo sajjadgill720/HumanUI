@@ -2,9 +2,34 @@
 
 A skill for Claude that designs interfaces from the idea behind the product, instead of from a template.
 
-![Three examples: a blue and yellow page with one large Urdu word on each side, a phone scorer with a strip of red tape, and a call list drawn as solar curves](docs/examples.png)
+![A village repair cafe page: a worried teddy bear on a checked tablecloth while two neighbours sew its ear back on, beside the headline "Bring it broken. Mend it with a neighbour."](docs/screens/repair-cafe.jpg)
 
-The same skill, given three briefs. [See the prompts and the reasoning](examples/README.md).
+> page for our village repair cafe: when the next ones are, what you can bring, and sign up to bring something. single html file. no photos yet
+
+**Install it in Claude Code with one command:**
+
+```
+claude plugin install nolookalike --marketplace sajjadgill720/Nolookalike
+```
+
+Then ask for a page as usual. [Other ways to install](#install), including the Claude website and apps.
+
+## What it makes
+
+Each page below came from one short prompt. No photos or templates: every picture is drawn in code.
+
+| | |
+|---|---|
+| ![A dark green garden with a dog sniffing a foxglove, and labels on the plants that could hurt it](docs/screens/foxglove.jpg) | ![A tool wall where missing kit is an empty outline with the borrower's name tag on it](docs/screens/kit-store.jpg) |
+| *landing page for my app, it's called Foxglove* | *screen for our scout hut kit store: what's out and who has it, what's due back, what's broken* |
+| ![A night sky with a nightjar bird asleep on the lid of a glass jar that holds written worries](docs/screens/nightjar.jpg) | ![A cutaway house where a phone rings in four rooms at once, joined by one copper wire](docs/screens/copperline.jpg) |
+| *make a landing page for my app, it's called Nightjar* | *make a landing page for my app, it's called Copperline* |
+
+These are the best-looking pages from the project's own [blind tests](docs/research.md#blind-comparisons-with-another-skill), shown as built. Copperline was made with version 0.5.0, Nightjar with a draft of 0.7.0 and the rest with 0.7.0. Names, dates and products are invented, and the prompts leave out "single html file".
+
+![Three more: a blue and yellow page with one large Urdu word on each side, a phone scorer with a strip of red tape, and a call list drawn as solar curves](docs/examples.png)
+
+Three more, with [their prompts, reasoning and code](examples/README.md).
 
 ## What it does
 
@@ -22,19 +47,32 @@ A vague prompt gets a more specific design, not a safer one. Claude states what 
 
 ## Install
 
-**As a Claude Code plugin:**
+**Claude Code.** Run this in your terminal:
+
+```
+claude plugin install nolookalike --marketplace sajjadgill720/Nolookalike
+```
+
+Start a new session and it's ready. If your Claude Code is older than 2.1.292, run `claude update` first, or type these two inside Claude Code instead:
 
 ```
 /plugin marketplace add sajjadgill720/Nolookalike
 /plugin install nolookalike@nolookalike
 ```
 
-**By copying the folder.** Copy `skills/nolookalike` into:
+**Claude website and apps.** Download [nolookalike.skill](https://github.com/sajjadgill720/Nolookalike/raw/main/nolookalike.skill) and upload it where you manage skills.
 
-- `~/.claude/skills/` to use it everywhere, or
-- `.claude/skills/` inside one project to share it with your team.
+**By copying the folder.** Copy `skills/nolookalike` into `~/.claude/skills/` to use it everywhere, or into `.claude/skills/` inside one project to share it with your team.
 
-**In the Claude website and apps.** Download [nolookalike.skill](https://github.com/sajjadgill720/Nolookalike/raw/main/nolookalike.skill) and upload it where you manage skills.
+**Update or remove it:**
+
+```
+claude plugin marketplace update nolookalike
+claude plugin update nolookalike@nolookalike
+claude plugin uninstall nolookalike@nolookalike
+```
+
+The first two get the newest version. The last one removes it.
 
 ## Use
 

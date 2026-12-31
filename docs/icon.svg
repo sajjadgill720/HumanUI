@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <title>Nolookalike: the two o's in "look", as eyes that don't match</title>
+  <rect width="1024" height="1024" fill="#ffc21a"/>
+  <circle cx="306" cy="512" r="216" fill="#fff"/>
+  <circle cx="390" cy="512" r="116" fill="#17123a"/>
+  <path d="M556 356 Q554 314 596 309 L880 288 Q922 285 925 327 L944 692 Q946 734 904 736 L614 746 Q572 747 569 705Z" fill="#e5322d"/>
+  <rect x="592" y="412" width="212" height="212" rx="24" fill="#17123a" transform="rotate(-4 698 518)"/>
+</svg>

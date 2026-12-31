@@ -48,6 +48,14 @@ class Package(unittest.TestCase):
         self.assertEqual(market["plugins"][0]["name"], plugin["name"])
         self.assertIn(f"## {plugin['version']}", read(ROOT / "CHANGELOG.md"))
 
+    def test_icon_suits_the_directory(self):
+        """Claude's directory takes a square PNG of 512 to 2048px, under 2 MB."""
+        icon = (ROOT / ".claude-plugin" / "icon.png").read_bytes()
+        width, height = (int.from_bytes(icon[at:at + 4], "big") for at in (16, 20))
+        self.assertEqual(icon[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(width, height)
+        self.assertTrue(512 <= width <= 2048 and len(icon) < 2_000_000)
+
     def test_download_matches_the_skill(self):
         with zipfile.ZipFile(package.PACKAGE) as built:
             files = {name: built.read(name) for name in built.namelist()}

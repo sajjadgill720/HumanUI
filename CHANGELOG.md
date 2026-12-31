@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+- The README shows more finished pages and installs with one command.
+- Added an icon: the two o's in "look", as eyes that don't match.
+
 ## 0.8.0
 
 - Renamed from HumanUI to Nolookalike, because other design skills already use the old name. How it works hasn't changed.
