@@ -55,9 +55,9 @@ If the user has pictures, open every one first. The best is often there already,
 ## Type
 
 - The characterful face speaks once or twice, at 24px or more. A plain one does the reading, forms, tables and buttons.
-- Load the weights you use. A face with one weight needs `font-weight: 400` on headings, or the browser fakes a bold.
+- Load the weights you use. A face with one weight needs font-weight: 400 on headings, or the browser fakes a bold.
 - Handwriting is for words a person would write by hand.
-- Numbers that line up need `tabular-nums` and lining figures.
+- Numbers that line up need tabular-nums and lining figures.
 - Urdu readers expect Nastaliq (Noto Nastaliq Urdu, Gulzar) for anything with feeling, with a line height near 2, and Naskh for small interface text. Whatever the script, set a real sentence and look for missing letters.
 
 ## Motion
@@ -67,10 +67,10 @@ It answers "what just happened?" or "where did that go?". Presses respond within
 **When they ask for animation**, give them plenty, in few places:
 
 - Let scrolling drive the subject: it opens, turns, assembles or travels over one to three scenes, which count as sections. The rest stays quiet.
-- Simple moves in CSS: `animation-timeline: view()` inside `@supports`. Jointed or timed parts in one `requestAnimationFrame` loop, started by `IntersectionObserver`. A library only for several pinned scenes.
+- Simple moves in CSS: animation-timeline: view() inside @supports. Jointed or timed parts in one requestAnimationFrame loop, started by IntersectionObserver. A library only for several pinned scenes.
 - Hide things for an entrance only once the script runs, or a failed script leaves a blank page.
-- Smooth scrolling: `scroll-behavior: smooth` for links within the page, with `scroll-margin-top`. If they ask for smooth scrolling by name, ease the mouse wheel too. Never take over touch, the keyboard or the scrollbar.
-- On phones: move only `transform` and `opacity`. Don't animate blur, filters, shadows or size. Draw canvas at 2x at most and 30 frames a second, and stop loops off screen or in a hidden tab.
+- Smooth scrolling: scroll-behavior: smooth for links within the page, with scroll-margin-top. If they ask for smooth scrolling by name, ease the mouse wheel too. Never take over touch, the keyboard or the scrollbar.
+- On phones: move only transform and opacity. Don't animate blur, filters, shadows or size. Draw canvas at 2x at most and 30 frames a second, and stop loops off screen or in a hidden tab.
 - Aim for 60 frames a second, and at least 30 with the processor slowed four times. Below that, drop particles, then blur, then parallax.
 - With reduced motion, show the finished state.
 

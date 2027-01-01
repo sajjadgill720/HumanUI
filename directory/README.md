@@ -22,7 +22,7 @@ It works for landing pages, app screens, dashboards, forms, shops and components
 
 This edition is written instructions only. It contains no scripts, connects to no service, and collects nothing. Pages it makes usually load fonts from Google Fonts, unless you ask for them to be embedded.
 
-The [full version on GitHub](https://github.com/sajjadgill720/Nolookalike) adds tools that choose typefaces and measure the finished page, along with example pages and test results. The results published there were measured with the full version, not this one. Use one or the other, not both.
+The full version, in the GitHub repository this plugin comes from, adds tools that choose typefaces and measure the finished page, along with example pages and test results. The results published there were measured with the full version, not this one. Use one or the other, not both.
 
 ## License
 

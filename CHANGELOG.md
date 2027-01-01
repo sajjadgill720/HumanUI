@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.9.3
+
+- The edition for Claude's directory is plain prose, with no code blocks, code marks, commands or web addresses, because the directory refuses an update to a plugin that has them. The advice is the same.
+
 ## 0.9.2
 
 - The edition for Claude's directory keeps the author it was first listed with, because the directory refuses an update that changes it.

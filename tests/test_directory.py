@@ -26,6 +26,15 @@ class Directory(unittest.TestCase):
             if not name.endswith(".png"):
                 self.assertIsNone(re.search(r"\w\.(py|js|sh)\b|scripts/|<skill-folder>|^#!|\bpython3? ", body.decode("utf-8"), re.M), name)
 
+    def test_it_is_plain_prose(self):
+        """The directory refuses an update to a plugin whose text has any of these, even harmless ones."""
+        for name, body in self.files.items():
+            if name.endswith(".md"):
+                text = body.decode("utf-8")
+                for found in (r"`|~~~", r"https?:|www\.", r"\$\w|\$\{", r"&#?\w+;", r"<[a-zA-Z/!]", r"(?m)^(?: {4}|\t)", r"\b(?!references/)[A-Za-z]\w*\.(?!md\b)[A-Za-z]{2,}",
+                              r"(?i)\b(npm|npx|pnpm|yarn|pip|brew|curl|wget|sudo|git|install|download)\b", r"(?i)claude\.md|agents\.md|\.env\b|settings\.json"):
+                    self.assertNotRegex(text, found, name)
+
     def test_it_keeps_the_identity_it_was_listed_with(self):
         """The directory refuses an update that changes any of these."""
         manifest = json.loads((ROOT / "directory" / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))

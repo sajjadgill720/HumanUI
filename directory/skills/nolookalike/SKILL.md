@@ -45,14 +45,12 @@ The user's own words outrank everything here. So does an existing brand or desig
 
 Your guide: [references/look.md](references/look.md) for a page that has to win people over or move, [references/use.md](references/use.md) for forms, shops, catalogues, dashboards or states. Open both only if it's both. Then settle this, briefly except for the picture, which decides how the page looks:
 
-```
-Idea:       <thing + knack, and for whom>
-Asks:       <each -> where it is answered>
-Signature:  <what it is, and where it turns up again further down>
-Look:       <first view, faces, named colours, each because...>
-Picture:    <the subject, what it is doing, its parts back to front, its light, what changes when it's used>
-Rejected:   <the other two, and what each got wrong>
-```
+- **Idea:** thing + knack, and for whom
+- **Asks:** each, and where it is answered
+- **Signature:** what it is, and where it turns up again further down
+- **Look:** first view, faces, named colours, each because...
+- **Picture:** the subject, what it is doing, its parts back to front, its light, what changes when it's used
+- **Rejected:** the other two, and what each got wrong
 
 **Type.** Unless the brand has a face, choose as an experienced developer would: the mood first, then what the text has to do, then three real candidates compared in the page's own words. A face picked from memory is in every other project. Follow [references/typefaces.md](references/typefaces.md). Offline files need an embedded font or a system stack.
 

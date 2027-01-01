@@ -5,7 +5,7 @@ What people need whatever the style. Jump to your part.
 ## Forms
 
 - Ask for less. One column, labels above and always visible.
-- Right keyboard and autofill (`type`, `inputmode`, `autocomplete`). Input text of 16px or more stops iOS zooming.
+- Right keyboard and autofill (type, inputmode, autocomplete). Input text of 16px or more stops iOS zooming.
 - Check a field when they leave it, say how to fix it beside the field, and keep what they typed. Accept spaces and any phone format.
 - Keep the submit button working and say what's missing. Don't preselect anything they could send by mistake.
 - Prefer undo to "Are you sure?".
@@ -35,7 +35,7 @@ Build for 100 items even if there are six today.
 - **Data.** One list: id, name, price as a number, category, image, alt text, availability, options. One template draws every card, and filters and counts come from the same list. Adding a product touches only the data.
 - **Filters.** Any of the choices within a group, all of the groups together. Show counts, chosen filters as removable chips, and one "Clear all". Keep them in the address, so links and Back work. On phones they open in a sheet whose button says "Show 24 items". Add search at about 30 items.
 - **Long names.** Two lines, then shortened, with the whole name on the product's page. Prices and buttons still line up.
-- **Missing images.** Same size space, with the name or a drawing of its category. Never a broken icon. Give every image `width`, `height` and `loading="lazy"`.
+- **Missing images.** Same size space, with the name or a drawing of its category. Never a broken icon. Give every image width, height and loading="lazy".
 - **Many.** Show 24, then "Show more" with "24 of 130". No endless scroll. Back returns to the same place.
 - **Check** with 0, 1, 7 and 120 items, a 60-letter name and one missing image.
 
@@ -63,8 +63,8 @@ Buttons say what happens: "Send invoice", not "Submit". Plain verbs, sentence ca
 
 ## Accessibility
 
-- Native elements first: `button`, `a`, `label`, `select`, `dialog`, `table`.
-- One `h1`, headings in order, `lang`, landmarks. Tab order follows reading order; dialogs hold focus and give it back.
-- Name icon-only buttons. Describe pictures with `alt`, or `alt=""` for decoration.
-- Announce changes elsewhere with `aria-live="polite"`. Text survives 200% zoom.
+- Native elements first: button, a, label, select, dialog, table.
+- One h1, headings in order, lang, landmarks. Tab order follows reading order; dialogs hold focus and give it back.
+- Name icon-only buttons. Describe pictures with alt, or alt="" for decoration.
+- Announce changes elsewhere with aria-live="polite". Text survives 200% zoom.
 - Anything moving for over five seconds can be paused.

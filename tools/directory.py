@@ -42,7 +42,7 @@ It works for landing pages, app screens, dashboards, forms, shops and components
 
 This edition is written instructions only. It contains no scripts, connects to no service, and collects nothing. Pages it makes usually load fonts from Google Fonts, unless you ask for them to be embedded.
 
-The [full version on GitHub](https://github.com/sajjadgill720/Nolookalike) adds tools that choose typefaces and measure the finished page, along with example pages and test results. The results published there were measured with the full version, not this one. Use one or the other, not both.
+The full version, in the GitHub repository this plugin comes from, adds tools that choose typefaces and measure the finished page, along with example pages and test results. The results published there were measured with the full version, not this one. Use one or the other, not both.
 
 ## License
 
@@ -63,7 +63,10 @@ SWAPS = {
         ("Fix it all in one edit and render again in the same command. `FIX` lines are defects, `ASK` lines are questions. ", "Fix it all in one edit and render again. "),
         (re.compile(r" In a larger project, `scripts/ui_check\.py <files>` checks source for states you didn't render\."), ""),
     ],
-    "references/native.md": [("`ui_check.py` and `render_check.py` don't read Swift or Dart. Look at", "Look at")],
+    "references/native.md": [("`ui_check.py` and `render_check.py` don't read Swift or Dart. Look at", "Look at"),
+                             ("Run `flutter analyze` and look at", "Run Flutter's own analyzer and look at"),
+                             ("`MediaQuery.textScalerOf(context)`", "text scaler, from MediaQuery"),
+                             ("`MediaQuery.disableAnimationsOf(context)`", "Whether MediaQuery says to disable animations")],
 }
 
 
@@ -73,6 +76,16 @@ def swapped(name, text):
         if times != 1:
             raise SystemExit(f"{name} has changed: update SWAPS in tools/directory.py ({times} matches for {old!r})")
     return text
+
+
+def plain(text):
+    """Say it without code. The directory refuses an update to a plugin whose text has code blocks, commands or web addresses."""
+    def points(block):
+        lines = re.findall(r"^(\w+): +<(.+)>$", block[1], re.M)
+        if len(lines) != len(block[1].strip().splitlines()):
+            raise SystemExit("A code block in the skill isn't a list of 'Name: <what goes here>': update plain() in tools/directory.py")
+        return "\n".join(f"- **{name}:** {what.replace(' -> ', ', and ')}" for name, what in lines) + "\n"
+    return re.sub(r"^```\n(.*?)^```\n", points, text, flags=re.S | re.M).replace("`", "")
 
 
 MOODS = """| The mood | Look in |
@@ -126,6 +139,7 @@ def contents():
             for p in [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md"))]}
     text["skills/nolookalike/references/typefaces.md"] = typefaces()
     text["README.md"] = README
+    text = {name: plain(body) for name, body in text.items()}
     text["LICENSE"] = (ROOT / "LICENSE").read_text(encoding="utf-8")
     manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
     # The directory refuses an update whose name, displayName or author differs from the live version's.

@@ -6,7 +6,7 @@
 4. **Shortlist three**, from both voices in the row. Leave out the first one you thought of, any already in this project, and any without the weights or language you need.
 5. **Pair.** A starred face can do the whole page alone. Give any other a starred partner of a different kind, because two similar faces look like a mistake. Two families at most.
 6. **Compare in real words.** Put the real headline, a price and a sentence in all three on a small page, and render it together with the page's first render. Which shows the mood at a glance? How do the lines break on a phone? Can you tell l, I and 1 apart, and 0 from O? Keep the best, and change the page in the same edit as its other fixes.
-7. **Load it well.** Only the weights you use, `display=swap`, and a fallback of the same kind. Never bold a face that has one weight. Line up prices with `tabular-nums`.
+7. **Load it well.** Only the weights you use, display=swap, and a fallback of the same kind. Never bold a face that has one weight. Line up prices with tabular-nums.
 
 | The mood | Look in |
 | --- | --- |
