@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.9.2
+
+- The edition for Claude's directory keeps the author it was first listed with, because the directory refuses an update that changes it.
+
 ## 0.9.1
 
 - The plugin names its author and points to its icon.

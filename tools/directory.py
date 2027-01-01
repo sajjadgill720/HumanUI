@@ -127,7 +127,10 @@ def contents():
     text["skills/nolookalike/references/typefaces.md"] = typefaces()
     text["README.md"] = README
     text["LICENSE"] = (ROOT / "LICENSE").read_text(encoding="utf-8")
-    text[".claude-plugin/plugin.json"] = json.dumps(json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")), indent=2, ensure_ascii=False) + "\n"
+    manifest = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    # The directory refuses an update whose name, displayName or author differs from the live version's.
+    manifest["author"] = {"name": "Nolookalike contributors"}
+    text[".claude-plugin/plugin.json"] = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
     return {**{name: body.encode() for name, body in text.items()}, ".claude-plugin/icon.png": (ROOT / ".claude-plugin" / "icon.png").read_bytes()}
 
 

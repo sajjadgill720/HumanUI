@@ -1,4 +1,5 @@
 """The script-free edition in directory/ must match the skill and stay free of anything Claude's directory refuses."""
+import json
 import re
 import sys
 import unittest
@@ -24,6 +25,13 @@ class Directory(unittest.TestCase):
             self.assertRegex(name, r"(\.md|\.json|\.png|^LICENSE)$")
             if not name.endswith(".png"):
                 self.assertIsNone(re.search(r"\w\.(py|js|sh)\b|scripts/|<skill-folder>|^#!|\bpython3? ", body.decode("utf-8"), re.M), name)
+
+    def test_it_keeps_the_identity_it_was_listed_with(self):
+        """The directory refuses an update that changes any of these."""
+        manifest = json.loads((ROOT / "directory" / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["name"], "nolookalike")
+        self.assertEqual(manifest["author"], {"name": "Nolookalike contributors"})
+        self.assertNotIn("displayName", manifest)
 
     def test_every_link_leads_somewhere(self):
         for name, body in self.files.items():
