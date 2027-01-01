@@ -67,7 +67,7 @@ It answers "what just happened?" or "where did that go?". Presses respond within
 **When they ask for animation**, give them plenty, in few places:
 
 - Let scrolling drive the subject: it opens, turns, assembles or travels over one to three scenes, which count as sections. The rest stays quiet.
-- Simple moves in CSS: animation-timeline: view() inside @supports. Jointed or timed parts in one requestAnimationFrame loop, started by IntersectionObserver. A library only for several pinned scenes.
+- Simple moves in CSS: animation-timeline: view() inside a supports query. Jointed or timed parts in one requestAnimationFrame loop, started by IntersectionObserver. A library only for several pinned scenes.
 - Hide things for an entrance only once the script runs, or a failed script leaves a blank page.
 - Smooth scrolling: scroll-behavior: smooth for links within the page, with scroll-margin-top. If they ask for smooth scrolling by name, ease the mouse wheel too. Never take over touch, the keyboard or the scrollbar.
 - On phones: move only transform and opacity. Don't animate blur, filters, shadows or size. Draw canvas at 2x at most and 30 frames a second, and stop loops off screen or in a hidden tab.

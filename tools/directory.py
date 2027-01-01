@@ -63,7 +63,10 @@ SWAPS = {
         ("Fix it all in one edit and render again in the same command. `FIX` lines are defects, `ASK` lines are questions. ", "Fix it all in one edit and render again. "),
         (re.compile(r" In a larger project, `scripts/ui_check\.py <files>` checks source for states you didn't render\."), ""),
     ],
-    "references/native.md": [("`ui_check.py` and `render_check.py` don't read Swift or Dart. Look at", "Look at"),
+    "references/look.md": [("inside `@supports`", "inside a supports query")],
+    "references/native.md": [("`@ScaledMetric`", "The ScaledMetric property wrapper"),
+                             (r"`@Environment(\.accessibilityReduceMotion)`", "The accessibilityReduceMotion environment value"),
+                             ("`ui_check.py` and `render_check.py` don't read Swift or Dart. Look at", "Look at"),
                              ("Run `flutter analyze` and look at", "Run Flutter's own analyzer and look at"),
                              ("`MediaQuery.textScalerOf(context)`", "text scaler, from MediaQuery"),
                              ("`MediaQuery.disableAnimationsOf(context)`", "Whether MediaQuery says to disable animations")],
@@ -79,7 +82,8 @@ def swapped(name, text):
 
 
 def plain(text):
-    """Say it without code. The directory refuses an update to a plugin whose text has code blocks, commands or web addresses."""
+    """Say it without code. The directory refuses an update to a plugin whose text has code blocks, commands or web addresses.
+    Without code marks an @ name reads as a mention of a file, which it also refuses, so SWAPS rewords those."""
     def points(block):
         lines = re.findall(r"^(\w+): +<(.+)>$", block[1], re.M)
         if len(lines) != len(block[1].strip().splitlines()):

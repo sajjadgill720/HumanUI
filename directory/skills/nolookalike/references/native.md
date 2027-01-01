@@ -20,13 +20,13 @@ The platform already supplies good conventions, accessibility and motion. Spend 
 | --- | --- | --- |
 | Something tappable | Button, with a ButtonStyle for looks | .onTapGesture on a view: VoiceOver won't call it a button |
 | Text sizes | .font(.body), or .custom(_:size:relativeTo:) | .system(size: 15) for reading text: it won't scale |
-| Sizes that follow text | @ScaledMetric | Fixed heights around text |
+| Sizes that follow text | The ScaledMetric property wrapper | Fixed heights around text |
 | Changing layout at large sizes | ViewThatFits, or dynamicTypeSize from the environment | Shrinking text with minimumScaleFactor |
 | Moving between screens | NavigationStack, .sheet, TabView | Hand-made transitions that lose the back swipe |
 | Lists | List, with .swipeActions and .refreshable | A ScrollView rebuilt to look like a list |
 | Nothing to show | ContentUnavailableView (iOS 17 and later), with an action | A blank screen |
 | Icons | SF Symbols, with a label | Emoji |
-| Reduced motion | @Environment(\.accessibilityReduceMotion) | Assuming the system handles custom animation |
+| Reduced motion | The accessibilityReduceMotion environment value | Assuming the system handles custom animation |
 | Reading order | .accessibilityElement(children: .combine) on a row that is one idea | Every fragment read separately |
 
 Check the project's minimum iOS version before using newer APIs.
