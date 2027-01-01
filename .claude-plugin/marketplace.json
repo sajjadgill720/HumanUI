@@ -6,7 +6,14 @@
     {
       "name": "nolookalike",
       "source": "./",
-      "description": "Interfaces whose look and behaviour come from the idea behind the product instead of a default template."
+      "description": "Interfaces whose look and behaviour come from the idea behind the product instead of a default template.",
+      "displayName": "Nolookalike",
+      "author": { "name": "Sajjad Ur Rehman", "url": "https://github.com/sajjadgill720" },
+      "homepage": "https://github.com/sajjadgill720/Nolookalike",
+      "repository": "https://github.com/sajjadgill720/Nolookalike",
+      "license": "MIT",
+      "category": "design",
+      "keywords": ["design", "ui", "ux", "frontend", "accessibility", "usability"]
     }
   ]
 }

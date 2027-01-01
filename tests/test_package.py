@@ -48,6 +48,13 @@ class Package(unittest.TestCase):
         self.assertEqual(market["plugins"][0]["name"], plugin["name"])
         self.assertIn(f"## {plugin['version']}", read(ROOT / "CHANGELOG.md"))
 
+    def test_marketplace_entry_tells_people_what_they_are_adding(self):
+        """Before someone adds the plugin, an app may show only what its marketplace entry says."""
+        plugin = json.loads(read(ROOT / ".claude-plugin" / "plugin.json"))
+        entry = json.loads(read(ROOT / ".claude-plugin" / "marketplace.json"))["plugins"][0]
+        for field in ("description", "author", "homepage", "repository", "license", "keywords"):
+            self.assertEqual(entry.get(field), plugin[field], field)
+
     def test_icon_suits_the_directory(self):
         """Claude's directory takes a square PNG of 512 to 2048px, under 2 MB."""
         icon = (ROOT / ".claude-plugin" / "icon.png").read_bytes()
