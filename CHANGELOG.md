@@ -2,9 +2,15 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## 0.9.0
 
-- Added `directory/`, an edition with no scripts, because Claude's plugin directory takes scripts only from Verified organizations. It lists the typefaces with a rule for dealing them, and has Claude check the page in its own browser. The full version hasn't changed.
+- **Animation.** What to do when someone asks for plenty of it: where to spend it, how to do smooth scrolling without taking over touch or the keyboard, and limits for phones.
+- **Catalogues that grow.** Products are kept as data, with rules for filters, long names, missing images and more than 100 items.
+- **Short of time.** What to cut first, and what never to cut.
+- The four working steps now say that choosing type and opening a guide belong to the first one, and when to open both guides.
+- Removed the rule against invented reviews and fake urgency, with the source check and the evaluation case that went with it. Examples and assumptions are still marked on the page.
+- `render_check.py` tries again with motion reduced when a page moves too much to be drawn in time. Before, it gave up.
+- Added `directory/`, an edition with no scripts, because Claude's plugin directory takes scripts only from Verified organizations. Claude checks the page in its own browser, and chooses typefaces the way a developer would: mood, job, shape, a shortlist of three, then a comparison in the page's own words. It adds 30 technical faces. In a blind test, before the new way of choosing typefaces, its pages did as well as the full version's. See `docs/research.md`.
 
 ## 0.8.1
 

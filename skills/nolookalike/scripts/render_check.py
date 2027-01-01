@@ -152,12 +152,20 @@ def is_blank(picture):
 
 
 def run_browser(browser, url, size, *extra, wait=20000):
+    """A page that never stops moving can be too slow to draw without a graphics card, so the second try asks it to hold still."""
+    try:
+        return start_browser(browser, url, size, *extra, wait=wait, timeout=30)
+    except subprocess.TimeoutExpired:
+        return start_browser(browser, url, size, "--force-prefers-reduced-motion", *extra, wait=wait, timeout=50)
+
+
+def start_browser(browser, url, size, *extra, wait, timeout):
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) if sys.version_info >= (3, 10) else tempfile.TemporaryDirectory() as profile:
         command = [browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--no-default-browser-check",
                    "--disable-extensions", f"--user-data-dir={profile}", f"--window-size={size[0]},{size[1]}", f"--virtual-time-budget={wait}", *extra, url]
         if hasattr(os, "geteuid") and os.geteuid() == 0:
             command.insert(1, "--no-sandbox")  # Chrome refuses to start as root otherwise, as in most containers
-        return subprocess.run(command, capture_output=True, timeout=50).stdout.decode("utf-8", "replace")
+        return subprocess.run(command, capture_output=True, timeout=timeout).stdout.decode("utf-8", "replace")
 
 
 def check_width(browser, base, src, width, out, stem, click=None, full=False):

@@ -27,7 +27,17 @@ What people need whatever the style. Jump to your part.
 - Show the thing, the price and what's included before asking for a time or details. Full cost early, guest checkout.
 - Put what people decide on in the list itself: picture, price, time, fees.
 - One promotion at a time. Afterwards, answer "where is it?" or "when are they coming?".
-- True deadlines and stock are useful: say them once, calmly.
+
+## Catalogues that grow
+
+Build for 100 items even if there are six today.
+
+- **Data.** One list: id, name, price as a number, category, image, alt text, availability, options. One template draws every card, and filters and counts come from the same list. Adding a product touches only the data.
+- **Filters.** Any of the choices within a group, all of the groups together. Show counts, chosen filters as removable chips, and one "Clear all". Keep them in the address, so links and Back work. On phones they open in a sheet whose button says "Show 24 items". Add search at about 30 items.
+- **Long names.** Two lines, then shortened, with the whole name on the product's page. Prices and buttons still line up.
+- **Missing images.** Same size space, with the name or a drawing of its category. Never a broken icon. Give every image `width`, `height` and `loading="lazy"`.
+- **Many.** Show 24, then "Show more" with "24 of 130". No endless scroll. Back returns to the same place.
+- **Check** with 0, 1, 7 and 120 items, a 60-letter name and one missing image.
 
 ## Dashboards and tools
 

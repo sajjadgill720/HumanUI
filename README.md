@@ -40,7 +40,7 @@ This skill has no house style. It makes Claude:
 1. **List what people need from the screen**, then read the idea: its twist, who uses it and when, and what a mistake costs.
 2. **Draw three different structures and keep one.** It has to answer those needs clearly first, and only then be one a competitor couldn't use unchanged.
 3. **Commit out loud**: a short note with a reason for each choice, so you can correct it early.
-4. **Build to a quality floor**: accessible, responsive, every state covered, no invented reviews or fake urgency.
+4. **Build to a quality floor**: accessible, responsive, every state covered.
 5. **Look at the result in a real browser**, fix what's wrong, and look again.
 
 A vague prompt gets a more specific design, not a safer one. Claude states what it assumed so you can correct it. A small fix stays small: the skill tells Claude to match what's already there.

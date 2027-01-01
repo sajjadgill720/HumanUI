@@ -6,6 +6,7 @@ import sys
 import tempfile
 import threading
 import unittest
+import unittest.mock
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -59,6 +60,18 @@ const c = document.querySelector('canvas').getContext('2d'); let n = 0;
 (function draw() { c.fillStyle = `hsl(${n++} 50% 50%)`; for (let i = 0; i < 400; i++) c.fillRect(i * 3, (n + i * 7) % 4000, 40, 40); requestAnimationFrame(draw); })();
 </script>""")
         self.assertTrue(self.check(moving)[1]["screenshot"])
+
+    def test_a_page_too_busy_to_draw_is_tried_again_standing_still(self):
+        tries = []
+
+        def start(browser, url, size, *extra, wait, timeout):
+            tries.append(extra)
+            if len(tries) == 1:
+                raise render_check.subprocess.TimeoutExpired("chrome", 50)
+            return "drawn"
+        with unittest.mock.patch.object(render_check, "start_browser", start):
+            self.assertEqual(render_check.run_browser("chrome", "about:blank", (1, 1), "--dump-dom"), "drawn")
+        self.assertEqual(tries, [("--dump-dom",), ("--force-prefers-reduced-motion", "--dump-dom")])
 
     def test_click_adds_a_view_and_tablet_is_only_measured(self):
         page = GOOD.replace('aria-label="Close"', 'id="go" onclick="document.title=\'x\';document.getElementById(\'more\').hidden=false" aria-label="Close"').replace("<h1>", '<button id="more" hidden onclick="document.body.style.background=\'red\'">More</button><h1>')

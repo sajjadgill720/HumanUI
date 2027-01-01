@@ -6,7 +6,7 @@ license: MIT
 
 # Nolookalike
 
-Work out what people need here and what is particular about this idea, and make every visible choice follow from that. **The task comes first, and the idea shapes how it's done.** There is no house style, and no favourite font or palette, because it would become the next default.
+Work out what people need here and what is particular about this idea, and make every visible choice follow from that. **The task comes first, and the idea shapes how it's done.** There is no house style or favourite font: it would become the next default.
 
 The user's own words outrank everything here. So does an existing brand or design system.
 
@@ -18,7 +18,14 @@ The user's own words outrank everything here. So does an existing brand or desig
 | SwiftUI or Flutter | Read [references/native.md](references/native.md) first. Use the system font and skip the type step. |
 | A new page or product | Everything below. |
 
-**Work in few steps.** Every extra step rereads everything before it. Four are enough: think and gather; write the whole page and render it in one command; look and fix in one edit; a last look. Send independent calls in one message.
+**Four steps**, since each rereads everything before it:
+
+1. Think. In the same message, deal the type and open your guide.
+2. Write the whole page and render every width in one command.
+3. Look, and fix everything in one edit.
+4. Look once more. Only a visible fault earns another round.
+
+**Short of time or output**, or asked for a draft? Cut in this order, and say what you cut: sections beyond three; detail in the drawing (one subject, large shapes); motion nobody asked for; the tablet width; the last look. Never cut the asks, the phone, the floor or the first look.
 
 ## 1. Think
 
@@ -26,9 +33,9 @@ The user's own words outrank everything here. So does an existing brand or desig
 
 **Idea.** The *knack*: the twist that makes this idea this one. The *moment*: who, where, in what mood, how often. The *stakes*: what a mistake costs. The *world*: real objects, words and places around it. A thin brief needs a more specific reading, not a safer one: pick the likeliest meaning and say so. Ask only if two readings lead to different products.
 
-**Three directions**, one short line each, that differ in what fills the first view and what people do there, not in colour. Keep the one that passes:
+**Three directions**, one short line each, that differ in what fills the first view and what people do there, not in colour. Keep one that passes:
 
-1. **Answer test.** Each important ask has one clear answer in the first view. Several equal candidates for one answer is a fail.
+1. **Answer test.** Each important ask has one clear answer in the first view. Several equal candidates is a fail.
 2. **Swap test.** With another product's name on it, it would stop making sense.
 3. **Costume test.** Things from its world do a job as control, content or feedback.
 
@@ -36,7 +43,7 @@ The user's own words outrank everything here. So does an existing brand or desig
 
 ## 2. Commit
 
-In one message, deal the type and open the guide you need: [references/look.md](references/look.md) for a page that has to win people over, [references/use.md](references/use.md) for forms, shops, dashboards or states. Then settle this, briefly except for the picture. Think that through properly before writing any code, because it decides how the page looks:
+Your guide: [references/look.md](references/look.md) for a page that has to win people over or move, [references/use.md](references/use.md) for forms, shops, catalogues, dashboards or states. Open both only if it's both. Then settle this, briefly except for the picture, which decides how the page looks:
 
 ```
 Idea:       <thing + knack, and for whom>
@@ -61,30 +68,31 @@ The voices: `guide` plain and current, `neighbour` friendly plain speech, `host`
 
 - **One idea, everywhere.** Headline, picture, type and demo all say the same thing.
 - **One real picture.** A single subject, large, caught **doing** what the product does, and visibly changing when someone uses it. Depth, light, true details. Words, forms and cards stand beside it, never over it.
-- **Use the whole view.** Let the subject reach an edge. In a tool, let the content grow to fill the screen. No dead slabs.
-- **The bottom is as good as the top.** Each section gets a composition of its own from the same world: a close-up, a later moment, another pose, and a last one that pays it off. Never the same drawing pasted again. Cut any that repeats a point. Four or five sections are usually enough.
-- **Spend on the drawing.** It has no size limit. Save on everything else: shared classes, no comments, fewer sections.
+- **Use the whole view.** Let the subject reach an edge. In a tool, let the content grow to fill the screen.
+- **The bottom is as good as the top.** Each section gets a composition of its own from the same world: a close-up, a later moment, another pose, and a last one that pays it off.
+- **Spend on the drawing**, unless time is short. Save on everything else: shared classes, few comments, four or five sections.
 - **Strong differences.** One size, one weight and one colour clearly in charge, and the rest quiet.
 
 **The floor, always:**
 
 - One obvious main action. Conventions people know stay where they expect them.
-- The headline or the line above it says plainly what this is. Real, specific words. Never invent reviews, user counts, stock levels or logos. Mark examples and assumptions **on the page**, as loudly as it would hurt to believe them: a grey note is too quiet for allergies, medicine or money. Label features and rules you made up too. If you guessed what the product does, a draft line near the top says so.
-- No fake urgency, hidden costs or shaming. Build the honest version and say so.
+- The headline or the line above it says plainly what this is. Real, specific words. Never invent user counts or logos. Mark examples, assumptions and made-up rules **on the page**, as loudly as it would hurt to believe them: a grey note is too quiet for allergies, medicine or money. If you guessed what the product does, a draft line near the top says so.
+- No hidden costs or shaming.
+- Anything that will grow, such as products, is data drawn by one template.
 - Empty, loading, error, long-text and success states wherever they can happen.
 - Contrast 4.5:1 for text, 3:1 for large text and control edges. Never colour alone. Visible labels and focus, full keyboard use, targets around 44px, reduced motion respected, nothing sideways from 360px up.
 
 ## 4. Look, fix, look again
 
-`python <skill-folder>/scripts/render_check.py page.html --click "<main control>"` measures defects at 360, 768 and 1280px and saves a phone and a desktop picture, ending with a view after each step. Repeat `--click`, and add `--fill "<field>=<text>"` for forms, to see all states in one run. Localhost works too. If you can't render, say so.
+`python <skill-folder>/scripts/render_check.py page.html --click "<main control>"` measures defects at 360, 768 and 1280px and saves a phone and a desktop picture, ending with a view after each step. Repeat `--click`, and add `--fill "<field>=<text>"` for forms. If you can't render, say so.
 
 Open both pictures in one message, as a stranger with a job:
 
 1. **Answers.** On the first phone screen, is each important one there without scrolling? Is anything louder than it?
-2. **Looks.** What would someone point at? Is the subject alive or stiff, clear or covered? Would you show the lower half on its own? Name the one change that would lift the page most, and make it in the same edit as the faults.
+2. **Looks.** What would someone point at? Is the subject alive or stiff, clear or covered? Is the lower half as good? Name the one change that would lift the page most, and make it in the same edit as the faults.
 3. **Faults.** Collisions, clipped type, empty areas, labels over lines, odd stacking.
 4. **After the click**, is it clear what happened?
 
-Fix it all in one edit and render again in the same command. `FIX` lines are defects, `ASK` lines are questions. Look once more at the width you changed most, then stop. In a larger project, `scripts/ui_check.py <files>` checks source for states you didn't render.
+Fix it all in one edit and render again in the same command. `FIX` lines are defects, `ASK` lines are questions. In a larger project, `scripts/ui_check.py <files>` checks source for states you didn't render.
 
 Finish with a few lines: what the idea led to, what you assumed, what you didn't check.

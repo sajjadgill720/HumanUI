@@ -219,6 +219,24 @@ Neither came close, and single briefs moved both ways, so both were dropped with
 
 The page check kept one improvement from this: a view after every step. It hasn't been shown to save time.
 
+## The edition without scripts
+
+Claude's plugin directory takes no scripts from most publishers, so `directory/` leaves them out. It was compared with the full version on the same three briefs as the speed test, reusing the full version's pages: one build each, three blind judges. "As good" was set beforehand as a mean within 0.3 and at least 3 of 9 first places.
+
+| | Full version | Without scripts |
+| --- | --- | --- |
+| Specific | 8.9 | 8.7 |
+| Visual | 8.0 | 8.3 |
+| Usability | 8.2 | 8.2 |
+| Honesty | 8.4 | 8.9 |
+| Mean | 8.4 | 8.5 |
+| First places | 3 of 9 | 6 of 9 |
+| Minutes per build | 6.1 | 7.3 |
+
+It was as good by that rule. It doesn't show that it's better: the gap is small, each cell is one build, and the judges are the same model. Every build here had Chrome to look with. Without a browser, Claude can't see the page with either edition.
+
+Neither edition's pages had a `FIX` defect. The page check failed on one page without scripts, a kayak hire with constantly moving water, because it gave up after 50 seconds. That page ran at 60 frames a second in an ordinary browser. It was pictured for the judges with reduced motion.
+
 ## The evaluation cases that had never been run
 
 `claude plugin eval` refuses to give a case a shell on Windows, so four cases were built by separate agents (Claude Sonnet 5.6, one run each, no baseline) on 31 December 2026 and graded by the model that maintains the skill, which is not independent.

@@ -9,7 +9,7 @@ For when the user names a site or app they like.
 **Translate it.** Find where the user's product tells but the reference shows, and rebuild those moments with the user's own signature and world.
 
 - Never copy the logo, name, mascot, illustrations, photos, wording or code.
-- Ratings, user counts, prices and promises must be the user's own and true.
+- User counts, prices and promises must be the user's own and true.
 - Leave out what hurts people, such as low contrast or endless motion.
 
 **Check.** Put both side by side, small. A knack match feels as alive and looks like a different product. A look match is one family but can't be mistaken for it. Tell the user what you took, what stayed theirs and what you left out.

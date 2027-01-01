@@ -62,13 +62,23 @@ If the user has pictures, open every one first. The best is often there already,
 
 ## Motion
 
-It answers "what just happened?" or "where did that go?". One planned moment beats a fade on every section. Presses respond within 100ms and most changes take 120 to 350ms. Animate `transform` and `opacity`.
+It answers "what just happened?" or "where did that go?". Presses respond within 100ms, most changes take 120 to 350ms.
+
+**When they ask for animation**, give them plenty, in few places:
+
+- Let scrolling drive the subject: it opens, turns, assembles or travels over one to three scenes, which count as sections. The rest stays quiet.
+- Simple moves in CSS: `animation-timeline: view()` inside `@supports`. Jointed or timed parts in one `requestAnimationFrame` loop, started by `IntersectionObserver`. A library only for several pinned scenes.
+- Hide things for an entrance only once the script runs, or a failed script leaves a blank page.
+- Smooth scrolling: `scroll-behavior: smooth` for links within the page, with `scroll-margin-top`. If they ask for smooth scrolling by name, ease the mouse wheel too. Never take over touch, the keyboard or the scrollbar.
+- On phones: move only `transform` and `opacity`. Don't animate blur, filters, shadows or size. Draw canvas at 2x at most and 30 frames a second, and stop loops off screen or in a hidden tab.
+- Aim for 60 frames a second, and at least 30 with the processor slowed four times. Below that, drop particles, then blur, then parallax.
+- With reduced motion, show the finished state.
 
 ## Signs a choice was skipped
 
 Nothing here is banned. If you have a real reason, keep it.
 
-- **Template.** Indigo gradient; centred headline with two buttons; three equal icon cards; one radius and shadow on everything; emoji icons; fade-up on scroll; four stat cards.
+- **Template.** Indigo gradient; centred headline with two buttons; three equal icon cards; one radius and shadow on everything; emoji icons; the same fade-up on every section; four stat cards.
 - **Tasteful template.** Cream, serif and terracotta; near-black with one neon; hairline newspaper; small capitals over every heading; 01 / 02 / 03 with no order; one word in italics or colour; monospace labels.
 - **Polite and empty.** One flat colour, a heading and a form. The best artwork sits small, further down.
 - **Loud.** A giant cropped object with heavy type over it, and every section a new saturated slab.

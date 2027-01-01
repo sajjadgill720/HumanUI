@@ -7,7 +7,7 @@ Ask a model for ten interfaces and you tend to get one interface ten times. This
 1. Lists what people need from the screen, then works out what is particular about the idea.
 2. Compares three different structures and keeps the one that answers those needs best.
 3. States its choices, with a reason for each, so you can correct them early.
-4. Builds to a quality floor: accessible, responsive, every state covered, no invented reviews or fake urgency.
+4. Builds to a quality floor: accessible, responsive, every state covered.
 5. Looks at the result in a browser when Claude has one, and fixes what's wrong.
 
 It has no house style, and no favourite font or palette.

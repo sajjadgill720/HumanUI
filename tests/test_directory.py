@@ -33,7 +33,7 @@ class Directory(unittest.TestCase):
     def test_every_typeface_is_offered(self):
         page = self.files["skills/nolookalike/references/typefaces.md"].decode("utf-8")
         for row in directory.type_pick.pool():
-            self.assertRegex(page, rf"(?m)^\d+\. {re.escape(row['name'])}\*? \d")
+            self.assertRegex(page, rf"(?m)[:,] {re.escape(row['name'])}\*? \(\d")
 
 
 if __name__ == "__main__":

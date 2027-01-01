@@ -27,7 +27,7 @@ Ask a model for ten interfaces and you tend to get one interface ten times. This
 1. Lists what people need from the screen, then works out what is particular about the idea.
 2. Compares three different structures and keeps the one that answers those needs best.
 3. States its choices, with a reason for each, so you can correct them early.
-4. Builds to a quality floor: accessible, responsive, every state covered, no invented reviews or fake urgency.
+4. Builds to a quality floor: accessible, responsive, every state covered.
 5. Looks at the result in a browser when Claude has one, and fixes what's wrong.
 
 It has no house style, and no favourite font or palette.
@@ -51,9 +51,11 @@ MIT
 
 SWAPS = {
     "SKILL.md": [
-        ("render it in one command", "render it in one step"),
-        (re.compile(r"\n\n```\npython <skill-folder>/scripts/type_pick\.py.*?\n```\n", re.S),
-         " use the dealing rule in [references/typefaces.md](references/typefaces.md).\n"),
+        ("render every width in one command", "render every width in one go"),
+        ("deal the type and open your guide", "shortlist the typefaces and open your guide"),
+        (re.compile(r"\*\*Type\.\*\*.*?(?=Offline files need)", re.S),
+         "**Type.** Unless the brand has a face, choose as an experienced developer would: the mood first, then what the text has to do, then three real candidates compared in the page's own words. "
+         "A face picked from memory is in every other project. Follow [references/typefaces.md](references/typefaces.md). "),
         (re.compile(r"`python <skill-folder>/scripts/render_check\.py.*?(?=If you can't render, say so\.)", re.S),
          "Render the page with the browser you have, at 360, 768 and 1280px wide. Picture the phone and the desktop from top to bottom, then after each main control is used and each form is filled in. "
          "Measure what a picture can't show: text contrast, sideways scrolling, target sizes, fields and buttons without a name. "),
@@ -73,21 +75,47 @@ def swapped(name, text):
     return text
 
 
+MOODS = """| The mood | Look in |
+| --- | --- |
+| Plain, quick to read, busy tools | guide, neighbour |
+| Futuristic, technical, precise | engineer, guide |
+| Calm, trusted, serious | witness, guide |
+| Warm, welcoming | host, neighbour |
+| Elegant, literary, ceremonial | scribe, witness |
+| Old, historic, bookish | press, clerk |
+| Official, dry, on the record | clerk, guide |
+| Loud, proud, local | signwriter, maker |
+| Sturdy, made by hand | maker, host |
+| Playful, for children | playground, signwriter |
+| Private, personal | note, neighbour |"""
+
+STEPS = """# Choosing typefaces
+
+1. **Mood.** Use the mood the user asked for. If they gave none, take it from the moment and the stakes. Stay in that row of the table.
+2. **The job.** How small will it be read, and how much of it? Are there prices or tables? Which languages? Interfaces and paragraphs need a starred face with a regular and a bold. Most products are well served by one starred face from *guide* or *neighbour* for everything small, with character only in the headline.
+3. **The shape.** Narrow suits long headlines and phones. Wide suits a few words.
+4. **Shortlist three**, from both voices in the row. Leave out the first one you thought of, any already in this project, and any without the weights or language you need.
+5. **Pair.** A starred face can do the whole page alone. Give any other a starred partner of a different kind, because two similar faces look like a mistake. Two families at most.
+6. **Compare in real words.** Put the real headline, a price and a sentence in all three on a small page, and render it together with the page's first render. Which shows the mood at a glance? How do the lines break on a phone? Can you tell l, I and 1 apart, and 0 from O? Keep the best, and change the page in the same edit as its other fixes.
+7. **Load it well.** Only the weights you use, `display=swap`, and a fallback of the same kind. Never bold a face that has one weight. Line up prices with `tabular-nums`.
+
+"""
+
+
 def typefaces():
-    """The pool as a page to read. Each voice is in a fixed mixed order, so neighbours in the list aren't lookalikes."""
-    voices, scripts = defaultdict(list), defaultdict(list)
-    for row in type_pick.shuffled(type_pick.pool(), "directory"):
-        weights = row["weights"] if isinstance(row["weights"], str) else ",".join(map(str, row["weights"]))
-        voices[row["voice"]].append(f"{row['name']}{'*' if row.get('reading') else ''} {weights}")
+    """A way to choose, then every face by voice and width. The order within a group is mixed but fixed, so no favourite comes first."""
+    extra = json.loads((ROOT / "tools" / "directory_fonts.json").read_text(encoding="utf-8"))
+    about = {"guide": type_pick.VOICES["guide"], "engineer": "square, measured letters; instruments, machines, the future", **type_pick.VOICES}
+    voices, scripts = defaultdict(lambda: defaultdict(list)), defaultdict(list)
+    for row in type_pick.shuffled(type_pick.pool() + extra["engineer"], "directory"):
+        weights = row["weights"] if isinstance(row["weights"], str) else ", ".join(map(str, row["weights"]))
+        width = extra["widths"][row["name"]]
+        voices[row["voice"]]["Narrow" if width < 1150 else "Wide" if width > 1350 else "Even"].append(f"{row['name']}{'*' if row.get('reading') else ''} ({weights})")
         for script in row["scripts"]:
             scripts[script].append(row["name"])
-    lines = ["# Typefaces", "",
-             "All are free on Google Fonts. The numbers are the weights that exist: ask for no others, or the fonts won't load. A star means it also reads well small.", "",
-             "**Dealing.** Don't choose by taste from the whole list, because the same few would win every time. For each voice, count the letters in the product's name and in your one-line knack as you first wrote it, add them, "
-             "divide by the number of faces in that voice, and start at the remainder plus one. Take that face and the next one. Skip any the project already uses. Do this for two voices, then keep the face that suits the headline.", "",
-             "A starred face can do the whole page alone. If it has no star, pair it with a starred face from another voice and of a different kind, dealt the same way. Two similar serifs look like a mistake.", ""]
-    for voice, about in type_pick.VOICES.items():
-        lines += [f"## {voice} ({len(voices[voice])})", "", f"{about[0].upper()}{about[1:]}.", "", *(f"{i}. {face}" for i, face in enumerate(voices[voice], 1)), ""]
+    lines = [STEPS + MOODS, "", "## The faces", "", "All are free on Google Fonts. A star means it reads well small. The numbers are the weights that exist: ask for no others, or the fonts won't load.", ""]
+    for voice, meaning in about.items():
+        lines += [f"### {voice}", "", f"{meaning[0].upper()}{meaning[1:]}.", "", *(f"- {width}: {', '.join(voices[voice][width])}" for width in ("Narrow", "Even", "Wide") if voices[voice][width]), ""]
     lines += ["## Other scripts", "", *(f"- {script}: {', '.join(names)}" for script, names in sorted(scripts.items())), ""]
     return "\n".join(lines)
 

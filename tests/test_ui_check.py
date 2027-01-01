@@ -46,7 +46,6 @@ class Rules(unittest.TestCase):
         "social-proof": ("Trusted by 10,000+ teams", "Trusted by the people who built it"),
         "stock-phrases": ("Supercharge your workflow", "Send invoices from your phone"),
         "one-system-font": ("h1{font-family:Bahnschrift,sans-serif}", "@font-face{font-family:Futura;src:url(f.woff2)}h1{font-family:Futura}i{font-family:system-ui}"),
-        "pressure": ("<p>Only 2 left! 7 people are viewing this</p>", "<p>Two left turns after the bridge. 7 people came</p>"),
         "tiny-text": ("a{font-size:9px}", "a{font-size:14px}"),
         "fixed-width": ("main{width:1200px}", "main{max-width:1200px}"),
         "low-contrast": ("body{color:#ccc;background:#fff}", "a:disabled{color:#ccc;background:#fff}b{color:#222;background:#fff}"),
