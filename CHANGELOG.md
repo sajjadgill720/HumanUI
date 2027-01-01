@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+- Added `directory/`, an edition with no scripts, because Claude's plugin directory takes scripts only from Verified organizations. It lists the typefaces with a rule for dealing them, and has Claude check the page in its own browser. The full version hasn't changed.
+
 ## 0.8.1
 
 - The README shows more finished pages and installs with one command.

@@ -143,6 +143,7 @@ examples/                     three finished pages and their reasoning
 nolookalike.skill                 the skill in one file, for the Claude website and apps
 docs/research.md              sources, observations and limits
 tests/                        tests for the checker and the package
+directory/                    the script-free edition for Claude's plugin directory, made by tools/directory.py
 tools/                        package, install, and compare with and without the skill
 .claude-plugin/               plugin and marketplace files
 ```
