@@ -1,7 +1,7 @@
 {
   "name": "nolookalike",
   "description": "Idea-led UI and UX design for Claude.",
-  "owner": { "name": "Nolookalike contributors" },
+  "owner": { "name": "Sajjad Ur Rehman" },
   "plugins": [
     {
       "name": "nolookalike",

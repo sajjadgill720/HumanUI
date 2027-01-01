@@ -2,6 +2,10 @@
 
 Versions follow [Semantic Versioning](https://semver.org).
 
+## 0.9.1
+
+- The plugin names its author and points to its icon.
+
 ## 0.9.0
 
 - **Animation.** What to do when someone asks for plenty of it: where to spend it, how to do smooth scrolling without taking over touch or the keyboard, and limits for phones.
